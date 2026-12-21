@@ -1,18 +1,23 @@
 # Local TTS with Highlighting
 
-Listen to English text in Chrome and follow each word as it’s spoken. Click a
-word to jump to it, or export a passage as a WAV file from Paste Reader.
+Read web pages, selected passages and chat replies aloud in Chrome. Follow
+each word as it’s highlighted, or click a word to start listening from there.
 
-Speech runs in Chrome using Kokoro. A one-time **354 MB download** gives you
-offline speech with **28 US and UK English voices**. Your reading text and
-audio stay in the browser unless you choose to export them.
+**[Play the interactive demo](https://usefulfirst.com/products/local-tts#demo)** · [Install from source](#build-from-source) · [Supported sites](#supported-sites) · [Privacy](#privacy-and-storage) · [Support](#support)
 
-[Build from source](#build-from-source) · [Supported sites](#supported-sites) · [Privacy](PRIVACY.md) · [Support](#support) · [License](#license)
+![The reader highlights the current sentence in yellow and the spoken word in orange above the playback controls.](assets/chrome-web-store/images/01-follow-every-word.jpg)
+
+The extension is free and open source. Speech runs on your device with
+[Kokoro](docs/browser-kokoro.md). After a one-time **354 MB download**, you
+can listen offline with **28 US and UK English voices**. No account is
+required. The extension never uploads your reading text or audio.
 
 ## Build from source
 
-Use desktop Chrome and npm with Node.js 22.12 or later. For Node.js 20.x,
-the minimum is 20.19. From the root of a clone or extracted source archive, run
+Use desktop Chrome, npm and Node.js 22.12 or later (or Node.js 20.19+ on
+the 20.x line). [Download the v0.1.0 source ZIP](https://github.com/adam-narozniak/local-tts-with-highlighting/archive/refs/tags/v0.1.0.zip)
+and extract it, or clone this repository. Open a terminal in the folder
+containing `package.json` and run
 
 ```sh
 npm ci
@@ -20,15 +25,18 @@ npm run build:extension
 ```
 
 1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-2. Click **Load unpacked** and select `dist/local-tts-with-highlighting/`.
-3. Open **Local TTS with Highlighting** from Chrome’s Extensions menu.
-   Choose **Download model**. If you skip this step, the reader offers setup
-   the first time you press Play.
-4. Choose **Open Paste Reader**, paste a sentence and press Play. Click a
-   word to hear it again.
+2. Click **Load unpacked** and select the **`dist/local-tts-with-highlighting/`**
+   folder the build just created. Keep this folder in place.
+3. Refresh any pages you already had open.
 
-The download includes the speech model and all 55 published voice files.
-The reader offers the English voices. **Try GPU acceleration** is on by default.
+## First listen
+
+Open **Local TTS with Highlighting** from Chrome’s Extensions menu and choose
+**Download model**. When you see **Ready to read**, choose **Open Paste Reader**,
+paste a sentence and press **Play**. Click any word to hear it again.
+
+Setup saves the model and all 55 Kokoro voice files. The voice picker shows
+the 28 English voices. **Try GPU acceleration** is on by default.
 If WebGPU is unavailable, the reader uses the CPU with the same downloaded files.
 Turn it off in **Settings → Performance** to always use the CPU.
 
@@ -123,7 +131,7 @@ reload the extension in Chrome and refresh the page you’re testing.
 | Command | What it checks |
 | --- | --- |
 | `npm test` | Reader, speech, playback and website behavior |
-| `npm run test:tooling` | Packaging, licensing and worktree sync |
+| `npm run test:tooling` | Packaging, licensing, store listing and worktree sync |
 | `npm run test:eval` | JavaScript and Python evaluation tools |
 | `npm run test:all` | All three suites |
 
@@ -150,6 +158,7 @@ The original code, documentation and V2-A word aligner weights use
 [GPL-3.0-or-later](LICENSE). See [COPYRIGHT.txt](COPYRIGHT.txt) for the scope
 of the grant. Third-party components retain their own terms.
 
-The [licensing notes](docs/licensing.md) describe the source materials still
-needed for public distribution. The [eSpeak source record](docs/espeak-provenance.md)
-explains which parts of the embedded engine’s origin have been verified.
+See the [licensing notes](docs/licensing.md) for dependency licenses and
+source access, the [word aligner model card](docs/word-aligner.md) for the
+trained weights and the [eSpeak source record](docs/espeak-provenance.md)
+for verified and inferred details of the embedded engine.
