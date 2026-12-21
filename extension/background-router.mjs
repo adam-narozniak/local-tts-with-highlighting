@@ -147,7 +147,8 @@ export function createBackgroundRouter({
 
   function onStorageChanged(changes, area) {
     if (area !== "sync" || !changes.options) return;
-    chrome.runtime.sendMessage({ target: "voice-engine", type: "configure", options: changes.options.newValue })
+    const { useGpu, preemptiveGeneration } = readStoredOptions(changes.options.newValue);
+    chrome.runtime.sendMessage({ target: "voice-engine", type: "configure", options: { useGpu, preemptiveGeneration } })
       .catch(() => {}); // No offscreen document is needed until the reader is used.
   }
 

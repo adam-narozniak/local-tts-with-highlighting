@@ -152,6 +152,19 @@ test("table row numbers default to off and sync independently of existing table 
   assert.equal(checkbox.checked, false);
 });
 
+test("GPU acceleration starts enabled and an explicit CPU choice survives other settings changes", async t => {
+  const ctx = await setupOptions(t);
+  const gpu = ctx.document.querySelector("#useGpu");
+  assert.equal(gpu.checked, true);
+
+  gpu.checked = false;
+  ctx.dispatch("#useGpu", "change");
+  await ctx.settle();
+  assert.equal(ctx.getSavedOptions().useGpu, false);
+  await ctx.emitExternalOptions({ speed: 1.25 });
+  assert.equal(gpu.checked, false);
+});
+
 test("toggling keyboard shortcuts off and on preserves selected voice and GPU acceleration", async t => {
   const ctx = await setupOptions(t, {
     storedOptions: { voiceId: "af_bella", language: "en-US", useGpu: true, keyboardShortcutsEnabled: true }

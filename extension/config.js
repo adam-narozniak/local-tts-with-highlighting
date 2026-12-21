@@ -11,7 +11,7 @@
     voiceId: "",
     language: "en-US",
     speed: 1,
-    useGpu: false,
+    useGpu: true,
     preemptiveGeneration: true,
     speedStep: 0.05,
     wordHighlightLagMs: 0,

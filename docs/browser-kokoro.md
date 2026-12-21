@@ -1,8 +1,9 @@
 # Browser Kokoro
 
-The Chrome extension runs Kokoro 82M FP32 on the CPU through WASM by default.
-**Try GPU acceleration** runs the same saved model through WebGPU. If WebGPU
-fails or returns a non-finite audio sample, the engine retries on the CPU.
+The Chrome extension tries WebGPU by default for Kokoro 82M FP32. If WebGPU
+is unavailable, fails or returns a non-finite audio sample, the engine retries
+on the CPU through WASM with the same saved model. Turning off **Try GPU
+acceleration** selects CPU playback. The reader respects a saved CPU preference.
 
 ## Download and storage
 

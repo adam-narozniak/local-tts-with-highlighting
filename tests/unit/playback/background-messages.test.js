@@ -168,11 +168,15 @@ test("background deduplicates concurrent offscreen creation and routes voice, ta
   assert.equal(unknown.ok, false);
   assert.match(unknown.error, /Unknown extension message/);
 
-  bg.router.onStorageChanged({ options: { newValue: { useGpu: true } } }, "sync");
+  bg.router.onStorageChanged({ options: { newValue: { preemptiveGeneration: false } } }, "sync");
+  bg.router.onStorageChanged({ options: { newValue: { useGpu: false } } }, "sync");
   bg.router.onStorageChanged({ options: { newValue: { useGpu: false } } }, "local");
   assert.deepEqual(
     bg.forwarded.filter(msg => msg.type === "configure"),
-    [{ target: "voice-engine", type: "configure", options: { useGpu: true } }]
+    [
+      { target: "voice-engine", type: "configure", options: { useGpu: true, preemptiveGeneration: false } },
+      { target: "voice-engine", type: "configure", options: { useGpu: false, preemptiveGeneration: true } }
+    ]
   );
 });
 

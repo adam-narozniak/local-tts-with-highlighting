@@ -28,8 +28,9 @@ npm run build:extension
    word to hear it again.
 
 The download includes the speech model and all 55 published voice files.
-The reader offers the English voices. CPU playback is the default.
-**Try GPU acceleration** uses the same files on devices with WebGPU.
+The reader offers the English voices. **Try GPU acceleration** is on by default.
+If WebGPU is unavailable, the reader uses the CPU with the same downloaded files.
+Turn it off in **Settings → Performance** to always use the CPU.
 
 ## Features
 
@@ -41,9 +42,13 @@ The reader offers the English voices. CPU playback is the default.
 | Your own text or Markdown | Open **Paste Reader**. Paste text, drop a file or click **Choose file**. **Export audio** saves `local-tts.wav`. |
 
 Use the player to pause, change speed or toggle **Follow**. Settings let you
-preview highlight colors, configure shortcuts and choose how to read code and
-tables. By default, the reader stops at a code block. You can also skip code or
-include it. **Table Reading** can announce table size, row numbers and column names.
+preview highlight colors and configure shortcuts. **Table Reading** can
+announce table size, row numbers and column names.
+
+For messages and **Read this page**, the default **Stop before code** pauses
+and highlights each code block. Choose **Continue reading** to skip the block
+and hear the text after it. **Skip code** does this automatically, and
+**Include code text** reads the block aloud. Inline code stays in the sentence.
 
 The two right-click commands work on HTML pages where Chrome allows access.
 On a feed or a page with several articles, use **Read selection** to pick the
