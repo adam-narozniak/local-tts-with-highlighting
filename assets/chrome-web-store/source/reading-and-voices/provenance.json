@@ -1,0 +1,35 @@
+{
+  "created_on": "2026-12-01",
+  "dimensions": [
+    1280,
+    800
+  ],
+  "format": "JPEG",
+  "source": "Editable compositions in this directory; frozen product fragments in ../product/.",
+  "provenance": "The compositions use rendered product controls and staged content. They do not capture live playback, a ChatGPT session or a GitHub discussion.",
+  "images": [
+    {
+      "file": "01-follow-every-word.jpg",
+      "description": "Editorial reading excerpt using production highlighting styles and the actual createFloatingPlayer component, enlarged."
+    },
+    {
+      "file": "04-find-your-voice.jpg",
+      "description": "Voice settings markup from options.html, production option styles, enlarged/reflowed for composition. Voice names and count sourced from VOICES in kokoro-assets.mjs. Current selectable catalog contains 28 voices, distinct from the 55 cached voice files."
+    }
+  ],
+  "checks": [
+    "All five JPEGs verified as 1280×800.",
+    "Every final image inspected at native size.",
+    "Voice examples and total checked against current selectable catalog.",
+    "No personal account content or third-party media used.",
+    "Reviewed all five images together at approximately half size."
+  ],
+  "product_sources": {
+    "../product/floating-player-ui.mjs": "f4ed53ab7417be433e8fd998af01a5e1efa7a2aecd8d097a8eadeb67c9edd796",
+    "../product/content.css": "c7646010b49f5842774e09f0d67f8e87196301b2d792942e878ae10678498b6e",
+    "../product/kokoro-assets.mjs": "4e7a1ad4dfd544040d73158cd837052139920b1578c850c71c396d75e64dde97",
+    "../product/options.html": "b38f221766ffef03e2271fa6fcd8fca1a463af64340935755afec9cb1f995621",
+    "../product/options.css": "6cf8495b991aa2310cd73d3b5976f622831e94d06e528d9f12464ef3b896b38e"
+  },
+  "scope": "Images 1 and 4 use this composition. Checks describe the original five-image set."
+}

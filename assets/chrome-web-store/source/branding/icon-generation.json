@@ -1,0 +1,12 @@
+{
+  "tool": "Built-in image_gen",
+  "note": "The prompt below uses the current product name. The original icon has no lettering.",
+  "prompt": "Use case: logo-brand. Final production Chrome extension icon for Local TTS with Highlighting. Reference is the approved promotional image; isolate and faithfully refine ONLY its small book-with-headphones logo. One centered front-facing open white book embraced by charcoal #111827 over-ear headphones, bold clean simple silhouette, tiny amber #f59e0b highlighted passage on right page. Match the reference logo's proportions and modern neutral style. Pure flat vector-like shapes, crisp edges, no shadows, no gradients, no texture, no text, no waveform, no player, no enclosing square, no green or teal. White page interiors must remain opaque white, exterior is genuinely transparent. Square canvas. Entire logo fits within the central 76 percent of width and height with generous equal transparent padding on all four sides. Legible at 16 pixels. Symmetrical headphones, balanced open book.",
+  "reference": "assets/chrome-web-store/source/branding/small-promo-master.png",
+  "exports": [
+    16,
+    32,
+    48,
+    128
+  ]
+}

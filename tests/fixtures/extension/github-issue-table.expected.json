@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/example/project/issues/2",
+  "pluginId": "github",
+  "codeBehavior": "stop",
+  "messages": [
+    {
+      "role": "assistant",
+      "label": "GitHub comment by octocat",
+      "segments": [
+        {
+          "type": "text",
+          "text": "First paragraph."
+        },
+        {
+          "type": "code-stop"
+        },
+        {
+          "type": "text",
+          "text": "After code."
+        },
+        {
+          "type": "text",
+          "text": "Columns: Status, Owner.\nPassing. Adam.",
+          "highlightText": "Status Owner Passing Adam",
+          "speechWordOffsets": [-1, 0, 1, 2, 3]
+        }
+      ]
+    }
+  ]
+}

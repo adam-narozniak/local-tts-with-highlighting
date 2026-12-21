@@ -1,0 +1,32 @@
+{
+  "url": "https://chatgpt.com/c/example",
+  "pluginId": "chatgpt",
+  "codeBehavior": "stop",
+  "messages": [
+    {
+      "role": "user",
+      "label": "user message 1",
+      "segments": [
+        {
+          "type": "text",
+          "text": "Can you summarize Alpha.\nBeta.\nGamma?"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "label": "assistant message 2",
+      "segments": [
+        {
+          "type": "text",
+          "text": "Summary.",
+          "pauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "Alpha leads to beta."
+        }
+      ]
+    }
+  ]
+}

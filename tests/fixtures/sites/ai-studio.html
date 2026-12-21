@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><body>
+<main>
+  <ms-chat-turn data-turn-id="turn-1">
+    <div class="chat-turn-container user">
+      <div class="author-label">User</div>
+      <ms-prompt-chunk><ms-text-chunk><ms-cmark-node>How do I keep basil fresh?</ms-cmark-node></ms-text-chunk></ms-prompt-chunk>
+      <div class="turn-footer"><button>Edit</button></div>
+    </div>
+  </ms-chat-turn>
+  <ms-chat-turn data-turn-id="turn-2">
+    <div class="chat-turn-container model">
+      <div class="author-label">Model</div>
+      <ms-thought-chunk hidden><ms-text-chunk>Consider herbs.</ms-text-chunk></ms-thought-chunk>
+      <ms-prompt-chunk>
+        <ms-text-chunk><ms-cmark-node><p>Trim the stems and place them in a glass of <em>water</em>.</p></ms-cmark-node></ms-text-chunk>
+      </ms-prompt-chunk>
+      <ms-prompt-chunk>
+        <ms-text-chunk><ms-cmark-node><p>Keep the leaves above the waterline.</p></ms-cmark-node></ms-text-chunk>
+      </ms-prompt-chunk>
+      <div class="turn-footer"><ms-chat-turn-options><button>Copy</button></ms-chat-turn-options></div>
+    </div>
+  </ms-chat-turn>
+  <ms-prompt-box hidden>
+    <ms-chat-turn class="user-turn"><ms-text-chunk>Draft prompt</ms-text-chunk></ms-chat-turn>
+  </ms-prompt-box>
+</main>
+</body></html>

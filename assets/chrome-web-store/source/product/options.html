@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings — Local TTS with Highlighting</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-shell">
+      <header class="options-header">
+        <div>
+          <h1>Local TTS with Highlighting</h1>
+          <p id="status" aria-live="polite">Loading...</p>
+        </div>
+        <a class="button-link" href="reader.html" target="_blank" rel="noreferrer">Open Paste Reader</a>
+      </header>
+
+      <section class="card voice-setup-card">
+        <h2>Voice model</h2>
+        <p id="voiceSetupStatus" role="status" aria-live="polite">Checking model…</p>
+        <progress id="voiceDownloadProgress" max="1" hidden></progress>
+        <div class="row">
+          <button id="downloadVoices" class="primary" type="button">Download model</button>
+          <button id="cancelDownload" type="button" hidden>Cancel</button>
+          <button id="removeVoices" type="button" hidden>Remove model</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Performance</h2>
+        <label class="check-row"><input id="useGpu" type="checkbox" aria-describedby="gpuModelHint"><span>Try GPU acceleration</span></label>
+        <p id="gpuModelHint" class="performance-hint">Uses the same downloaded model as CPU mode. Falls back to CPU if needed.</p>
+        <label class="check-row"><input id="preemptiveGeneration" type="checkbox" checked aria-describedby="preemptiveGenerationHint"><span>Pre-generate speech</span></label>
+        <p id="preemptiveGenerationHint" class="performance-hint">Generate speech in advance for faster playback.</p>
+      </section>
+
+      <select id="modelId" hidden aria-hidden="true"></select>
+
+      <section class="card grid">
+        <h2 class="section-title">Voice</h2>
+        <label>
+          <span>Language</span>
+          <select id="language"></select>
+        </label>
+        <div class="voice-field">
+          <div class="voice-label-row">
+            <span>Voice</span>
+            <span id="voicePreviewState" class="voice-preview-state" aria-live="polite"></span>
+          </div>
+          <select id="voiceId" class="sr-only" aria-label="Voice"></select>
+          <div class="voice-carousel" aria-live="polite">
+            <button id="voicePrev" class="step-button" type="button" aria-label="Previous voice">&lt;</button>
+            <button id="voiceCard" class="voice-card" type="button" aria-label="Preview selected voice">
+              <strong id="voiceCurrentName">Voice</strong>
+              <span id="voiceCurrentMeta">Select a language to show voices</span>
+            </button>
+            <button id="voiceNext" class="step-button" type="button" aria-label="Next voice">&gt;</button>
+          </div>
+          <audio id="voicePreviewAudio" hidden></audio>
+        </div>
+      </section>
+
+      <section class="card grid">
+        <h2 class="section-title">Defaults</h2>
+        <label>
+          <span>Player position</span>
+          <select id="playerPlacement">
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+        </label>
+        <div id="playerPlacementPreview" class="player-placement-preview" data-placement="top" aria-hidden="true">
+          <div class="placement-page">
+            <span class="placement-line placement-line-1"></span>
+            <span class="placement-line placement-line-2"></span>
+            <span class="placement-line placement-line-3"></span>
+            <div class="placement-panel">
+              <span class="placement-play"></span>
+              <span class="placement-progress"></span>
+              <span class="placement-actions"></span>
+            </div>
+          </div>
+        </div>
+        <label class="speed-field">
+          <span>Default speed <output id="speedValue">1.00x</output></span>
+          <div class="speed-control">
+            <button id="speedDecrease" class="step-button" type="button" aria-label="Decrease default speed">-</button>
+            <input id="speed" type="range" min="0.05" max="9" step="0.05" value="1">
+            <button id="speedIncrease" class="step-button" type="button" aria-label="Increase default speed">+</button>
+          </div>
+        </label>
+        <label class="check-row">
+          <input id="autoFollow" type="checkbox">
+          <span>Default auto-follow highlighted words</span>
+        </label>
+        <label>
+          <span>Speed jump</span>
+          <input id="speedStep" type="number" min="0.01" max="0.5" step="0.01" value="0.05">
+        </label>
+        <label>
+          <span>Word highlight lag (ms)</span>
+          <input id="wordHighlightLagMs" type="number" min="0" max="500" step="25">
+        </label>
+      </section>
+
+      <section class="card grid">
+        <h2 class="section-title">Reading Choices</h2>
+        <label>
+          <span>Code blocks</span>
+          <select id="codeBehavior">
+            <option value="stop">Stop before code</option>
+            <option value="skip">Skip code</option>
+            <option value="include">Include code text</option>
+          </select>
+        </label>
+        <label class="check-row">
+          <input id="announceTableSize" type="checkbox">
+          <span>Announce table size</span>
+        </label>
+      </section>
+
+      <section class="card grid">
+        <h2 class="section-title">Highlighting</h2>
+        <div id="highlightPreview" class="highlight-preview">
+          <p>
+            <span class="highlight-preview-sentence">
+              <span class="highlight-preview-word">Preview</span>
+              <span class="highlight-preview-word">how</span>
+              <span class="highlight-preview-word">the</span>
+              <span class="highlight-preview-word is-current">highlighted</span>
+              <span class="highlight-preview-word">word</span>
+              <span class="highlight-preview-word">moves</span>
+              <span class="highlight-preview-word">through</span>
+              <span class="highlight-preview-word">a</span>
+              <span class="highlight-preview-word">sentence.</span>
+            </span>
+          </p>
+          <button id="highlightPreviewAnimate" type="button">Animate preview</button>
+        </div>
+        <div class="highlight-presets" aria-label="Highlight color presets">
+          <button type="button" data-highlight-preset="classic">Classic</button>
+          <button type="button" data-highlight-preset="ocean">Ocean</button>
+          <button type="button" data-highlight-preset="violet">Violet</button>
+          <button type="button" data-highlight-preset="forest">Forest</button>
+          <button type="button" data-highlight-preset="mono">Mono</button>
+        </div>
+        <label>
+          <span>Sentence highlight</span>
+          <input id="sentenceHighlightColor" type="color" value="#facc15">
+        </label>
+        <label>
+          <span>Word highlight</span>
+          <input id="wordHighlightColor" type="color" value="#ea580c">
+        </label>
+        <label>
+          <span>Word text</span>
+          <input id="wordHighlightTextColor" type="color" value="#ffffff">
+        </label>
+        <label class="check-row">
+          <input id="currentWordFrame" type="checkbox">
+          <span>Show frame around current word</span>
+        </label>
+        <button id="highlightReset" type="button">Reset highlight defaults</button>
+      </section>
+
+      <section class="card">
+        <h2>Keyboard Shortcuts</h2>
+        <label class="check-row">
+          <input id="keyboardShortcutsEnabled" type="checkbox">
+          <span>Enable keyboard shortcuts</span>
+        </label>
+        <p class="hint">Shortcuts work on supported pages when you are not typing in a field. Turn them off here, or leave an individual shortcut blank to disable only that action.</p>
+        <div class="shortcut-grid">
+          <label><span>Slower</span><input id="shortcutSlow" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+          <label><span>Faster</span><input id="shortcutFast" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+          <label><span>Reset speed</span><input id="shortcutResetSpeed" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+          <label><span>Read latest agent message</span><input id="shortcutReadLatest" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+          <label><span>Pause / resume</span><input id="shortcutPause" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+          <label><span>Stop</span><input id="shortcutStop" type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+        </div>
+      </section>
+
+      <section class="card grid detail-card">
+        <h2 class="section-title">Detailed Settings</h2>
+        <label>
+          <span>Audio format</span>
+          <select id="audioFormat">
+            <option value="wav">WAV</option>
+          </select>
+        </label>
+        <label>
+          <span>Future conversation reading</span>
+          <select id="roles">
+            <option value="both">User + assistant</option>
+            <option value="assistant">Assistant only</option>
+            <option value="user">User only</option>
+          </select>
+        </label>
+        <label class="check-row">
+          <input id="developerMode" type="checkbox">
+          <span>Developer mode (session ID and highlight timelines)</span>
+        </label>
+      </section>
+
+
+    </main>
+    <script src="config.js"></script>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

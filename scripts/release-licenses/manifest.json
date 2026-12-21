@@ -1,0 +1,173 @@
+{
+  "reviewed": "2026-12-19",
+  "packages": {
+    "@mozilla/readability": {
+      "version": "0.6.0",
+      "source": "https://github.com/mozilla/readability/tree/4d5dd0bbe0bfbc44e219dc86865131e79639e30b",
+      "licenseHashes": {
+        "LICENSE.md": "a5b1e8181751ce05b85b7bfaa832b785e87086250a5148e679d17ca9bdcfa958"
+      }
+    },
+    "phonemizer": {
+      "version": "1.2.1",
+      "sections": [
+        {
+          "title": "eSpeak NG embedded in phonemizer",
+          "scope": "GPL-3.0-or-later engine/data supplied by the published phonemizer 1.2.1 package from xenova/phonemizer.js. These notices supplement the Apache-2.0 wrapper license. The eSpeak source reference is our best matching candidate, not a publisher-confirmed revision or independently verified complete source; see SOURCE.txt.",
+          "files": [
+            "espeak-ng-ATTRIBUTION.txt",
+            "espeak-ng-COPYING.txt",
+            "unicode-COPYING.txt"
+          ]
+        },
+        {
+          "title": "eSpeak supporting runtime credits",
+          "scope": "Emscripten 3.1.30 and its C/C++ runtime notice set, selected from the embedded version fingerprint and tested reconstruction. Full component notices are retained, including optional portions; a listed component is not a claim that every part was linked. These terms apply to their respective third-party code.",
+          "files": [
+            "emscripten-LICENSE.txt",
+            "musl-COPYRIGHT.txt",
+            "llvm-compiler-rt-LICENSE.txt",
+            "llvm-libcxx-LICENSE.txt",
+            "llvm-libcxxabi-LICENSE.txt",
+            "llvm-libunwind-LICENSE.txt",
+            "runtime-source-NOTICES.txt"
+          ]
+        }
+      ]
+    },
+    "onnxruntime-web": {
+      "version": "1.31.0-dev.20260914-8d85527a0",
+      "sections": [
+        {
+          "title": "ONNX Runtime license and upstream third-party notices",
+          "scope": "From the ONNX Runtime revision identified by this npm version. The complete upstream notice collection covers multiple platforms and optional components, including components absent from this browser build. Component-specific terms apply only to the respective components; this collection does not impose extra restrictions on the extension as a whole.",
+          "files": [
+            "onnxruntime-LICENSE.txt",
+            "onnxruntime-ThirdPartyNotices.txt"
+          ]
+        },
+        {
+          "title": "ONNX Runtime Web supporting runtime credits",
+          "scope": "Emscripten 4.0.23 is selected by the pinned ONNX Runtime WASM build pipeline. Its C/C++ runtime notices are retained in full, including optional portions. Shared notice texts already printed elsewhere in this document are referenced rather than repeated.",
+          "files": [
+            "emscripten-LICENSE.txt",
+            "musl-COPYRIGHT.txt",
+            "llvm-compiler-rt-LICENSE.txt",
+            "llvm-libcxx-LICENSE.txt",
+            "llvm-libcxxabi-LICENSE.txt",
+            "llvm-libunwind-LICENSE.txt",
+            "llvm-libc-LICENSE.txt",
+            "runtime-source-NOTICES.txt"
+          ]
+        }
+      ]
+    },
+    "onnxruntime-common": {
+      "version": "1.30.0",
+      "sections": [
+        {
+          "title": "ONNX Runtime JavaScript common API license",
+          "scope": "Microsoft MIT license for the common JavaScript API.",
+          "files": [
+            "onnxruntime-LICENSE.txt"
+          ]
+        }
+      ]
+    }
+  },
+  "files": {
+    "onnxruntime-LICENSE.txt": {
+      "sources": [
+        "https://github.com/microsoft/onnxruntime/blob/8d85527a010e294a26b274749f74294b2a32cec5/LICENSE"
+      ],
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    "onnxruntime-ThirdPartyNotices.txt": {
+      "sources": [
+        "https://github.com/microsoft/onnxruntime/blob/8d85527a010e294a26b274749f74294b2a32cec5/ThirdPartyNotices.txt"
+      ],
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+    },
+    "espeak-ng-COPYING.txt": {
+      "sources": [
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/COPYING"
+      ],
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "espeak-ng-ATTRIBUTION.txt": {
+      "sources": [
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/src/libespeak-ng",
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/src/ucd-tools",
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/src/speechPlayer",
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/emscripten",
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/dictsource/en_rules",
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/phsource",
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/espeak-ng-data"
+      ],
+      "extraction": "Original copyright lines from engine/supporting code, bindings and packaged data; source paths retained.",
+      "sha256": "74a62606662cf6ad154e7bf86100326cc485aab8ce5394f2576f878bb6b53691"
+    },
+    "unicode-COPYING.txt": {
+      "sources": [
+        "https://github.com/espeak-ng/espeak-ng/blob/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86/COPYING.UCD"
+      ],
+      "sha256": "be029c50df83105a810e391778b6edcb522d6cb4b4e142332aca54437a499bf7"
+    },
+    "emscripten-LICENSE.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/LICENSE",
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/LICENSE"
+      ],
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    "musl-COPYRIGHT.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/system/lib/libc/musl/COPYRIGHT",
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib/libc/musl/COPYRIGHT"
+      ],
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    "llvm-compiler-rt-LICENSE.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/system/lib/compiler-rt/LICENSE.TXT",
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib/compiler-rt/LICENSE.TXT"
+      ],
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    "llvm-libcxx-LICENSE.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/system/lib/libcxx/LICENSE.TXT",
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib/libcxx/LICENSE.TXT"
+      ],
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    "llvm-libcxxabi-LICENSE.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/system/lib/libcxxabi/LICENSE.TXT",
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib/libcxxabi/LICENSE.TXT"
+      ],
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    "llvm-libunwind-LICENSE.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/system/lib/libunwind/LICENSE.TXT",
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib/libunwind/LICENSE.TXT"
+      ],
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+    },
+    "llvm-libc-LICENSE.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/blob/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib/llvm-libc/LICENSE.TXT"
+      ],
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+    },
+    "runtime-source-NOTICES.txt": {
+      "sources": [
+        "https://github.com/emscripten-core/emscripten/tree/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2/system/lib",
+        "https://github.com/emscripten-core/emscripten/tree/7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed/system/lib"
+      ],
+      "extraction": "Unmodified license-bearing comment blocks from the initial comment prefixes of portable musl src files; architecture-specific directories excluded. Identical blocks grouped with source paths. Original dlmalloc attribution excerpt precedes Quickstart. Archive source bytes verified against pinned Git tree blobs.",
+      "sha256": "7ce2f67a0e73fbfeb90b40c4f12ae770ca048f581f3a522274307cf57b293ee1"
+    }
+  }
+}

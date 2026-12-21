@@ -1,0 +1,74 @@
+{
+  "url": "https://chatgpt.com/c/example",
+  "pluginId": "chatgpt",
+  "codeBehavior": "include",
+  "messages": [
+    {
+      "role": "assistant",
+      "label": "assistant message 1",
+      "segments": [
+        {
+          "type": "text",
+          "text": "Hidden duplicate and line spans:"
+        },
+        {
+          "type": "text",
+          "text": "const value = 1;"
+        },
+        {
+          "type": "text",
+          "text": "one private key on your MacBook.\nsame public key copied to many devices.",
+          "highlightText": "one private key on your MacBook\nsame public key copied to many devices",
+          "chunkPauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "Repeated blocks and lines:"
+        },
+        {
+          "type": "text",
+          "text": "docker run ubuntu date"
+        },
+        {
+          "type": "text",
+          "text": "docker run ubuntu date"
+        },
+        {
+          "type": "text",
+          "text": "docker create ubuntu date.\ndocker start container.\ndocker create ubuntu date.\ndocker start container.",
+          "highlightText": "docker create ubuntu date\ndocker start container\ndocker create ubuntu date\ndocker start container",
+          "chunkPauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "Language headers:"
+        },
+        {
+          "type": "text",
+          "text": "set -e.\nset -u.\nset -- alpha beta \"-weird\".\necho \"$1\".",
+          "highlightText": "set -e\nset -u\nset -- alpha beta \"-weird\"\necho \"$1\"",
+          "chunkPauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "foo=HELLO\nfoobar=WORLD\nprintf '<%s>\\n' \"$foobar\""
+        },
+        {
+          "type": "text",
+          "text": "Bullet lines and slash/dot code:"
+        },
+        {
+          "type": "text",
+          "text": "Haskell is good when your problem is:\n- parse this.\n- transform this.\n- keep pure logic separate from effects.",
+          "highlightText": "Haskell is good when your problem is:\n- parse this\n- transform this\n- keep pure logic separate from effects",
+          "chunkPauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "Bash's variables/functions.\nls -d .",
+          "chunkPauseAfterMs": 350
+        }
+      ]
+    }
+  ]
+}

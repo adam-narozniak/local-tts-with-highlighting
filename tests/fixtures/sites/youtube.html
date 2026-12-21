@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><body>
+<main>
+  <h1>Backyard birds</h1>
+  <div id="description"><span id="content-text">Video description</span></div>
+  <ytd-comments id="comments">
+    <ytd-comment-thread-renderer>
+      <div id="comment-container">
+        <ytd-comment-view-model id="comment">
+          <div id="body">
+            <div id="main">
+              <div id="header"><strong>@forestwalk</strong> <span id="published-time-text"><a href="/watch?v=jNQXAC9IVRw&amp;lc=comment-one">1 hour ago</a></span></div>
+              <ytd-expander><div id="content"><yt-attributed-string id="content-text" slot="content"><span role="text">The <strong>robin</strong> at the end made my day.</span></yt-attributed-string></div><button>Read more</button></ytd-expander>
+              <ytd-comment-engagement-bar id="action-buttons"><div id="toolbar"><button>Like</button><span>12</span><button>Reply</button></div></ytd-comment-engagement-bar>
+            </div>
+          </div>
+        </ytd-comment-view-model>
+      </div>
+      <div id="replies">
+        <ytd-comment-renderer id="comment">
+          <div id="header"><strong>@riverbank</strong> <span id="published-time-text"><a href="/watch?v=jNQXAC9IVRw&amp;lc=comment-one.reply">25 min ago</a></span></div>
+          <yt-formatted-string id="content-text">We saw a pair nesting by the bridge.<span hidden>Translation</span></yt-formatted-string>
+          <div id="action-buttons"><button>Like</button><button>Reply</button></div>
+        </ytd-comment-renderer>
+      </div>
+    </ytd-comment-thread-renderer>
+    <ytd-comment-simplebox-renderer><div contenteditable="true" id="content-text">Draft comment</div></ytd-comment-simplebox-renderer>
+  </ytd-comments>
+</main>
+</body></html>

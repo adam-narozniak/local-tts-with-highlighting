@@ -1,0 +1,136 @@
+eSpeak NG and supporting code attribution
+
+The engine and compiled data are supplied by phonemizer 1.2.1:
+https://github.com/xenova/phonemizer.js/tree/6835144b7ee9043129222549c1ed2f6a27216278
+Best matching source identified by Local TTS (inferred, not publisher-confirmed):
+https://github.com/espeak-ng/espeak-ng/tree/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86
+Attribution lines below are extracted from that source tree. They cover its engine,
+bindings, supporting libraries and data, including optional code. They do not
+establish the complete source provenance of the generated phonemizer worker.
+eSpeak NG, UCD Tools and speechPlayer are GPL-3.0-or-later. The full GPL text
+and separate Unicode data notice are included with these credits.
+
+=== eSpeak NG engine ===
+
+Copyright (C) 2005 to 2007 by Jonathan Duddington
+  src/libespeak-ng/common.h, src/libespeak-ng/intonation.c, src/libespeak-ng/langopts.h, src/libespeak-ng/mnemonics.h, src/libespeak-ng/spect.c, src/libespeak-ng/spect.h, src/libespeak-ng/speech.h, src/libespeak-ng/voice.h
+
+Copyright (C) 2005 to 2010 by Jonathan Duddington
+  src/libespeak-ng/phoneme.h
+
+Copyright (C) 2005 to 2011 by Jonathan Duddington
+  src/libespeak-ng/setlengths.c
+
+Copyright (C) 2005 to 2013 by Jonathan Duddington
+  src/libespeak-ng/common.c, src/libespeak-ng/espeak_api.c, src/libespeak-ng/mbrowrap.c, src/libespeak-ng/speech.c, src/libespeak-ng/synth_mbrola.c, src/libespeak-ng/wavegen.c
+
+Copyright (C) 2005 to 2014 by Jonathan Duddington
+  src/libespeak-ng/compiledata.c, src/libespeak-ng/compiledict.c, src/libespeak-ng/compilembrola.c, src/libespeak-ng/dictionary.c, src/libespeak-ng/mnemonics.c, src/libespeak-ng/phonemelist.c, src/libespeak-ng/soundicon.h, src/libespeak-ng/synthdata.c, src/libespeak-ng/synthesize.c, src/libespeak-ng/synthesize.h, src/libespeak-ng/translate.c, src/libespeak-ng/translate.h, src/libespeak-ng/translateword.c, src/libespeak-ng/translateword.h
+
+Copyright (C) 2005 to 2015 by Jonathan Duddington
+  src/libespeak-ng/compiledict.h, src/libespeak-ng/dictionary.h, src/libespeak-ng/intonation.h, src/libespeak-ng/langopts.c, src/libespeak-ng/mbrola.h, src/libespeak-ng/numbers.c, src/libespeak-ng/numbers.h, src/libespeak-ng/phonemelist.h, src/libespeak-ng/readclause.c, src/libespeak-ng/readclause.h, src/libespeak-ng/setlengths.h, src/libespeak-ng/soundicon.c, src/libespeak-ng/ssml.c, src/libespeak-ng/ssml.h, src/libespeak-ng/synthdata.h, src/libespeak-ng/tr_languages.c, src/libespeak-ng/voices.c, src/libespeak-ng/wavegen.h
+
+Copyright (C) 2007 by Jonathan Duddington
+  src/libespeak-ng/sintab.h
+
+Copyright (C) 2007, Gilles Casse <gcasse@oralux.org>
+  src/libespeak-ng/espeak_command.c, src/libespeak-ng/espeak_command.h, src/libespeak-ng/event.c, src/libespeak-ng/event.h, src/libespeak-ng/fifo.c, src/libespeak-ng/fifo.h
+
+Copyright (C) 2008 by Jonathan Duddington
+  src/libespeak-ng/klatt.c, src/libespeak-ng/klatt.h
+
+Copyright (C) 2010 by Nicolas Pitre <nico@fluxnic.net>
+  src/libespeak-ng/mbrowrap.c, src/libespeak-ng/mbrowrap.h
+
+Copyright (C) 2013-2015 Reece H. Dunn
+  src/libespeak-ng/common.h, src/libespeak-ng/mnemonics.h, src/libespeak-ng/speech.h
+
+Copyright (C) 2013-2016 Reece H. Dunn
+  src/libespeak-ng/compilembrola.c, src/libespeak-ng/espeak_command.c, src/libespeak-ng/event.c, src/libespeak-ng/fifo.c, src/libespeak-ng/klatt.c, src/libespeak-ng/mbrowrap.c, src/libespeak-ng/spect.c, src/libespeak-ng/spect.h
+
+Copyright (C) 2013-2017 Reece H. Dunn
+  src/libespeak-ng/common.c, src/libespeak-ng/compiledata.c, src/libespeak-ng/dictionary.c, src/libespeak-ng/mnemonics.c, src/libespeak-ng/speech.c
+
+Copyright (C) 2015 Reece H. Dunn
+  src/libespeak-ng/espeak_command.h, src/libespeak-ng/langopts.h, src/libespeak-ng/sintab.h, src/libespeak-ng/voice.h
+
+Copyright (C) 2015-2016 Reece H. Dunn
+  src/libespeak-ng/event.h, src/libespeak-ng/fifo.h, src/libespeak-ng/intonation.c, src/libespeak-ng/phonemelist.c, src/libespeak-ng/setlengths.c, src/libespeak-ng/synth_mbrola.c, src/libespeak-ng/wavegen.c
+
+Copyright (C) 2015-2016, 2020 Reece H. Dunn
+  src/libespeak-ng/numbers.c, src/libespeak-ng/tr_languages.c
+
+Copyright (C) 2015-2017 Reece H. Dunn
+  src/libespeak-ng/compiledict.c, src/libespeak-ng/klatt.h, src/libespeak-ng/langopts.c, src/libespeak-ng/phoneme.h, src/libespeak-ng/readclause.c, src/libespeak-ng/soundicon.c, src/libespeak-ng/soundicon.h, src/libespeak-ng/ssml.c, src/libespeak-ng/synthdata.c, src/libespeak-ng/synthesize.c, src/libespeak-ng/synthesize.h, src/libespeak-ng/translate.c, src/libespeak-ng/translateword.c, src/libespeak-ng/voices.c
+
+Copyright (C) 2015-2017, 2020 Reece H. Dunn
+  src/libespeak-ng/translate.h, src/libespeak-ng/translateword.h
+
+Copyright (C) 2015-2018 Reece H. Dunn
+  src/libespeak-ng/compiledict.h, src/libespeak-ng/dictionary.h, src/libespeak-ng/intonation.h, src/libespeak-ng/mbrola.h, src/libespeak-ng/numbers.h, src/libespeak-ng/phonemelist.h, src/libespeak-ng/readclause.h, src/libespeak-ng/setlengths.h, src/libespeak-ng/ssml.h, src/libespeak-ng/synthdata.h, src/libespeak-ng/wavegen.h
+
+Copyright (C) 2016 Reece H. Dunn
+  src/libespeak-ng/error.c, src/libespeak-ng/error.h, src/libespeak-ng/espeak_api.c, src/libespeak-ng/mbrowrap.h
+
+Copyright (C) 2017 Reece H. Dunn
+  src/libespeak-ng/encoding.c, src/libespeak-ng/phoneme.c
+
+Copyright (C) 2018 Juho Hiltunen
+  src/libespeak-ng/compiledict.h, src/libespeak-ng/dictionary.h, src/libespeak-ng/intonation.h, src/libespeak-ng/mbrola.h, src/libespeak-ng/numbers.h, src/libespeak-ng/phonemelist.h, src/libespeak-ng/readclause.h, src/libespeak-ng/setlengths.h, src/libespeak-ng/ssml.c, src/libespeak-ng/ssml.h, src/libespeak-ng/synthdata.h, src/libespeak-ng/wavegen.h
+
+Copyright (C) 2021 Juho Hiltunen
+  src/libespeak-ng/mnemonics.h, src/libespeak-ng/soundicon.c, src/libespeak-ng/soundicon.h, src/libespeak-ng/tr_languages.c
+
+Copyright (C) 2022 Juho Hiltunen
+  src/libespeak-ng/langopts.c
+
+Copyright (C) 2022 Ulrich Müller <ulm@gentoo.org>
+  src/libespeak-ng/ieee80.c
+
+=== UCD Tools and derived Unicode data ===
+
+Copyright (C) 2005 to 2015 by Jonathan Duddington
+  src/ucd-tools/data/espeak-ng/PropList.txt
+
+Copyright (C) 2006 Michael Everson
+  src/ucd-tools/data/csur/Klingon.txt
+
+Copyright (C) 2012-2014 Reece H. Dunn
+  src/ucd-tools/data/csur/Klingon.txt
+
+Copyright (C) 2012-2018 Reece H. Dunn
+  src/ucd-tools/src/categories.c, src/ucd-tools/src/ctype.c, src/ucd-tools/src/include/ucd/ucd.h, src/ucd-tools/src/scripts.c, src/ucd-tools/src/tostring.c
+
+Copyright (C) 2012-2018, 2021 Reece H. Dunn
+  src/ucd-tools/src/case.c
+
+Copyright (C) 2017 Reece H. Dunn
+  src/ucd-tools/data/espeak-ng/PropList.txt, src/ucd-tools/data/espeak-ng/emoji-data.txt
+
+Copyright (C) 2017-2018 Reece H. Dunn
+  src/ucd-tools/src/proplist.c
+
+=== speechPlayer ===
+
+Copyright 2014 NV Access Limited.
+  src/speechPlayer/src/frame.cpp, src/speechPlayer/src/frame.h, src/speechPlayer/src/sample.h, src/speechPlayer/src/speechPlayer.cpp, src/speechPlayer/src/speechPlayer.h, src/speechPlayer/src/speechWaveGenerator.cpp, src/speechPlayer/src/speechWaveGenerator.h, src/speechPlayer/src/utils.h, src/speechPlayer/src/waveGenerator.h, src/speechPlayer/include/speechPlayer.h
+
+=== Emscripten bindings and loader ===
+
+Copyright (C) 2014-2017 Eitan Isaacson
+  emscripten/espeakng_glue.cpp, emscripten/espeakng_glue.idl, emscripten/post.js, emscripten/js/espeakng.js
+
+=== English dictionary, phoneme definitions and voice data ===
+
+Copyright (C) 2005 to 2014 by Jonathan Duddington
+  dictsource/en_rules
+
+Copyright (C) 2016-2017 Reece H. Dunn
+  dictsource/en_rules
+
+Copyright (C) 2017 Reece H. Dunn
+  phsource/ph_japanese
+
+Variant sandro (ver.25-3) for eSpeak-ng Copyright (C)2019 by Lolo vmanolo301@gmail.com
+  espeak-ng-data/voices/!v/sandro
+

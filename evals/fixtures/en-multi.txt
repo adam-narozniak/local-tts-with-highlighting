@@ -1,0 +1,11 @@
+Quick start.
+
+The second sentence is intentionally longer because it should already be generating while the first sentence is being read aloud.
+
+If the app waits until the first sentence has finished before the next one is ready, the pause will be obvious in this benchmark.
+
+The reader should keep a small buffer of prepared audio ahead of playback without overwhelming the local machine.
+
+Short sentences are especially useful because they expose gaps that are hidden by longer passages.
+
+The final sentence verifies that the whole text reading time includes startup, playback, generation, alignment, and every stall between chunks.

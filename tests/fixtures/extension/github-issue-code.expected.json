@@ -1,0 +1,35 @@
+{
+  "url": "https://github.com/example/project/issues/1",
+  "pluginId": "github",
+  "codeBehavior": "include",
+  "messages": [
+    {
+      "role": "assistant",
+      "label": "GitHub comment by octocat",
+      "segments": [
+        {
+          "type": "text",
+          "text": "Intro."
+        },
+        {
+          "type": "text",
+          "text": "Problem.\nExpected behavior.\nAcceptance criteria.",
+          "highlightText": "Problem\nExpected behavior\nAcceptance criteria",
+          "chunkPauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "Code."
+        },
+        {
+          "type": "text",
+          "text": "const value = 1;\nreturn value;"
+        },
+        {
+          "type": "text",
+          "text": "Done."
+        }
+      ]
+    }
+  ]
+}

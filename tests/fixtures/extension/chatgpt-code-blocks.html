@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <body>
+    <main>
+      <article data-message-author-role="assistant" data-message-id="assistant-code-blocks">
+        <p>Hidden duplicate and line spans:</p>
+        <pre><code><span hidden>const value = 1;</span><span>const value = 1;</span></code></pre>
+        <pre><code><span>one private key on your MacBook</span><span>same public key copied to many devices</span></code></pre>
+        <p>Repeated blocks and lines:</p>
+        <pre><code><span>docker run ubuntu date</span></code></pre>
+        <pre><code><span>docker run ubuntu date</span></code></pre>
+        <pre><code><span>docker create ubuntu date</span><span>docker start container</span><span>docker create ubuntu date</span><span>docker start container</span></code></pre>
+        <p>Language headers:</p>
+        <pre><div>Bash</div><code><span>set -e</span><span>set -u</span><span>set -- alpha beta "-weird"</span><span>echo "$1"</span></code></pre>
+        <pre><code><span>Bash</span><span><span>foo</span>=<span>HELLO</span></span><span><span>foobar</span>=<span>WORLD</span></span><span><span>printf</span> '&lt;%s&gt;\n' <span>"$foobar"</span></span></code></pre>
+        <p>Bullet lines and slash/dot code:</p>
+        <pre><code><div>Haskell is good when your problem is:</div><div>- parse this</div><div>- transform this</div><div>- keep pure logic separate from effects</div></code></pre>
+        <pre><code>Bash's variables/functions.
+ls -d .</code></pre>
+      </article>
+    </main>
+  </body>
+</html>

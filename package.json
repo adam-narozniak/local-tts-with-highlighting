@@ -1,0 +1,37 @@
+{
+  "name": "local-tts-reader",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Chrome extension for offline Kokoro speech, word highlighting and WAV export.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "cd tests/unit && node --test",
+    "test:tooling": "cd tests/tooling && node --test",
+    "test:eval": "cd tests/eval && node --test && python3 -m unittest discover",
+    "test:all": "npm test && npm run test:tooling && npm run test:eval",
+    "build:extension": "node scripts/build-extension.js",
+    "sync:dist": "bash scripts/sync-dist-to-main.sh",
+    "build:extension:sync": "npm run build:extension && npm run sync:dist",
+    "eval:highlights": "node scripts/benchmark-highlights.mjs",
+    "eval:pages": "node scripts/score-page-classifier.mjs",
+    "release:extension": "node scripts/release-extension.js"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.15",
+    "playwright-core": "1.62.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.1",
+    "@mozilla/readability": "0.6.0",
+    "kokoro-js": "1.2.1",
+    "phonemizer": "1.2.1"
+  },
+  "overrides": {
+    "@huggingface/transformers": "$@huggingface/transformers"
+  },
+  "license": "GPL-3.0-or-later"
+}

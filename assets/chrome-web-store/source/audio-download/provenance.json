@@ -1,0 +1,17 @@
+{
+  "file": "06-paste-text-download-audio.jpg",
+  "dimensions": [
+    1280,
+    800
+  ],
+  "format": "JPEG",
+  "headline": "Paste text. Download audio.",
+  "source": "exportAudio() in extension/reader.mjs saves local-tts.wav.",
+  "provenance": "The composition enlarges the Export audio button from reader.html and reader.css by 1.7×. The text, cursor, arrow and file illustration are staged. No live export was captured.",
+  "role": "WAV download alternative to the five-image primary gallery.",
+  "checks": [
+    "Verified export action and WAV filename from current implementation.",
+    "Visually inspected rendered image.",
+    "Verified exact 1280×800 dimensions."
+  ]
+}

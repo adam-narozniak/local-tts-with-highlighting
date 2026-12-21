@@ -1,0 +1,17 @@
+{
+  "purpose": "Prepare and review the Chrome Web Store gallery for Local TTS with Highlighting.",
+  "composition": [
+    "Give each image a distinct purpose, such as following words, seeking, choosing a voice or exporting audio.",
+    "Use a short headline and one large, legible product view. Avoid repeated labels and heavy frames.",
+    "Use the extension’s light surfaces, charcoal controls and amber highlights.",
+    "Use real captures or render the existing product markup and styles. Keep the controls and supported behavior accurate.",
+    "Show at least one real in-page capture so readers can see where the controls appear. Label staged examples in the provenance notes."
+  ],
+  "review": [
+    "Use original sample text. Check the image for account names, private messages, browser tabs and other personal details.",
+    "Compare each view with the build being submitted, including the available voices, download size and export format.",
+    "Check claims about pricing and offline use against the final listing. Explain the one-time setup download.",
+    "Inspect each 1280×800 export at full size and at 640×400 for readability, cropping and contrast.",
+    "Keep editable sources and provenance separate from the selected upload files."
+  ]
+}

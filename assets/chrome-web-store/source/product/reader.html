@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paste Reader — Local TTS with Highlighting</title>
+    <link rel="stylesheet" href="content.css">
+    <link rel="stylesheet" href="reader.css">
+  </head>
+  <body>
+    <main class="reader-shell">
+      <header class="reader-hero">
+        <div class="reader-title">
+          <p class="eyebrow">Local TTS with Highlighting</p>
+        </div>
+        <div class="reader-actions" aria-label="Reader actions">
+          <label id="timelineWordsOption" hidden><input id="timelineWords" type="checkbox"> Include words in timeline</label>
+          <button id="timelineButton" type="button" hidden disabled>Save highlight timeline</button>
+          <button id="exportButton" type="button">Export audio</button>
+        </div>
+      </header>
+
+      <section class="document-card" aria-label="Text input and reader">
+        <div class="document-toolbar">
+          <label class="mode-switch">
+            <span>Mode: <strong id="modeLabel">Edit</strong></span>
+            <input id="modeToggle" type="checkbox" role="switch" aria-label="Read-only mode">
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+          <div id="readerPlayerSlot" class="reader-player-slot"></div>
+          <div class="document-options">
+            <button id="fileButton" type="button">Choose file</button>
+            <input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+          </div>
+        </div>
+        <div class="document-surface">
+          <textarea id="textInput" spellcheck="true" placeholder="Paste text or drop a text/Markdown file."></textarea>
+          <article id="reader" tabindex="0" aria-live="polite" hidden></article>
+        </div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="shared/reader/text-heuristics.js"></script>
+    <script src="shared/reader/tokenization.js"></script>
+    <script src="shared/reader/segmentation.js"></script>
+    <script src="shared/reader/highlight-mapping.js"></script>
+    <script src="shared/reader/timing.js"></script>
+    <script src="shared/reader/options.js"></script>
+    <script src="shared/reader-core.js"></script>
+    <script type="module" src="reader.mjs"></script>
+  </body>
+</html>

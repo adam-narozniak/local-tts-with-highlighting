@@ -1,0 +1,41 @@
+{
+  "files": [
+    "01-follow-every-word.jpg",
+    "02-click-to-jump.jpg",
+    "03-chatgpt-github-pasted-text.jpg",
+    "04-find-your-voice.jpg",
+    "05-free-and-local.jpg"
+  ],
+  "dimensions": [
+    1280,
+    800
+  ],
+  "format": "JPEG",
+  "provenance": "These compositions use createFloatingPlayer and content.css with staged text, sample progress values, a pointer and a browser illustration. The ChatGPT and GitHub cards are illustrative examples. See ../reading-and-voices/provenance.json for images 1 and 4.",
+  "claims": {
+    "word_seeking": [
+      "extension/reader.mjs",
+      "extension/reading-shortcuts.mjs",
+      "extension/playback-position-controller.mjs"
+    ],
+    "supported_sources": "README.md, Supported sites",
+    "local_and_offline": "README.md and docs/browser-kokoro.md",
+    "free": "Confirm the pricing claim in image 05 against the final store listing before using it."
+  },
+  "changes": [
+    "Added click-to-jump image with cursor on the selected word.",
+    "Added ChatGPT, GitHub issue/PR discussions, and pasted text coverage image.",
+    "Added free/local image including one-time model download qualification."
+  ],
+  "checks": [
+    "Five exports verified at 1280×800.",
+    "Three new images visually inspected at full size.",
+    "No personal user content or fabricated third-party UI.",
+    "Reviewed the set at reduced gallery size."
+  ],
+  "product_sources": {
+    "../product/floating-player-ui.mjs": "f4ed53ab7417be433e8fd998af01a5e1efa7a2aecd8d097a8eadeb67c9edd796",
+    "../product/content.css": "c7646010b49f5842774e09f0d67f8e87196301b2d792942e878ae10678498b6e",
+    "../product/icon-128.png": "cea5f150cf1c7e37131c38c08b43db50a98eeb9bd3580856f09c8ab69af026a6"
+  }
+}

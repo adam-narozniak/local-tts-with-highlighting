@@ -1,0 +1,17 @@
+{
+  "url": "https://chatgpt.com/c/example",
+  "pluginId": "chatgpt",
+  "codeBehavior": "include",
+  "messages": [
+    {
+      "role": "assistant",
+      "label": "assistant message 1",
+      "segments": [
+        {
+          "type": "text",
+          "text": "I’ll ground the history in official OpenTelemetry/CNCF sources, avoid a false single-inventor story, and package everything as one offline file with no external dependencies."
+        }
+      ]
+    }
+  ]
+}

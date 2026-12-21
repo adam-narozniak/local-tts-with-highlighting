@@ -1,0 +1,14 @@
+{
+  "tool": "Built-in image_gen",
+  "shape_reference": {
+    "name": "02 \u2014 Listening book",
+    "prompt": "A warm ivory rounded square containing a bold deep teal open book whose outside silhouette subtly forms headphones. One small orange rectangular highlight on the right-hand page. Use very few shapes and strong negative space.",
+    "source": "book-headphones-reference.png"
+  },
+  "approved_promotion": {
+    "name": "06 \u2014 The pill",
+    "prompt": "Use case: ads-marketing. ONE Chrome Web Store small promotional concept. Landscape 11:7 aspect ratio intended for 440x280. Full bleed, square image corners, no external border. CRITICAL STYLE CORRECTION: the supplied image is a SHAPE REFERENCE ONLY for an open book hugged by headphones. DISCARD ALL TEAL/GREEN FROM THE REFERENCE. No green, teal, cyan, turquoise, mint or saturated blue anywhere, including shadows. Match the ACTUAL extension UI inspected: nearly white surfaces #ffffff and #f8fafc, slightly warm near-white background #f6f5ef used subtly without beige/yellow cast, charcoal ink #111827 and #0f172a, muted slate gray #64748b, hairline borders #d7dce3, translucent white rounded pill controls and soft diffuse gray shadows. Reading highlights are pale yellow and a tiny restrained amber-orange accent, never dominant. Modern, minimal, polished contemporary software visual identity, precise geometry, airy whitespace, optical balance. The book-with-headphones silhouette must remain recognizable. No lettering, slogans, labels, numbers, watermarks, logos of other companies, fake endorsements. Near-white background with a single very wide floating white capsule at center, echoing the extension's actual pill-shaped player. On its left is a compact charcoal book-with-headphones emblem, then a subtle gray divider, then a charcoal play triangle and an elegant low gray waveform with a tiny muted amber segment. Thin light-gray border, very soft shadow, pristine minimal interface geometry, no numbers or text.",
+    "source": "small-promo-master.png",
+    "reference": "book-headphones-reference.png"
+  }
+}

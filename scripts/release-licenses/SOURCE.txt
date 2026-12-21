@@ -1,0 +1,27 @@
+Local TTS with Highlighting — dependency origin and source information
+
+The project is licensed under GPL-3.0-or-later. See COPYRIGHT.txt and LICENSE.txt.
+
+Extension source and build instructions
+https://github.com/adam-narozniak/local-tts-with-highlighting
+
+The embedded eSpeak engine and data are supplied by the published phonemizer
+1.2.1 package from xenova/phonemizer.js. Local TTS bundles that package with the
+documented Chrome CSP adjustment and does not maintain a separate engine fork.
+Publisher source:
+https://github.com/xenova/phonemizer.js/tree/6835144b7ee9043129222549c1ed2f6a27216278
+Published package:
+https://registry.npmjs.org/phonemizer/-/phonemizer-1.2.1.tgz
+
+The source references below are inferred. We reproduced all 333 data files.
+After changing the candidate binding's phoneme mode from 8194 to 130, we also
+matched all 40 English test cases. The publisher has not confirmed the native
+revision, all patches or the original build settings. These comparisons cannot
+establish that the listed sources include every change in the supplied engine.
+
+eSpeak NG source candidate:
+https://github.com/espeak-ng/espeak-ng/tree/b774a8fd712e2b43510c1cb6c2b8cd3f22fe0a86
+Emscripten 3.1.30 source reference:
+https://github.com/emscripten-core/emscripten/tree/cfe2bdfe2692457cb5f5770672f6e5ccb3ffc2f2
+
+See THIRD-PARTY-NOTICES.txt for retained third-party licences and credits.

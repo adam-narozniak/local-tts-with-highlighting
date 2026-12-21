@@ -1,0 +1,17 @@
+{
+  "url": "https://chatgpt.com/c/example",
+  "pluginId": "chatgpt",
+  "codeBehavior": "include",
+  "messages": [
+    {
+      "role": "user",
+      "label": "user message 1",
+      "segments": [{"type": "text", "text": "Read this message."}]
+    },
+    {
+      "role": "assistant",
+      "label": "assistant message 2",
+      "segments": [{"type": "text", "text": "Enable autosave now."}]
+    }
+  ]
+}

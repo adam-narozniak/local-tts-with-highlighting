@@ -1,0 +1,30 @@
+{
+  "url": "https://chatgpt.com/c/fidelity",
+  "pluginId": "chatgpt",
+  "codeBehavior": "include",
+  "messages": [
+    {
+      "role": "assistant",
+      "label": "assistant message 1",
+      "segments": [
+        {
+          "type": "text",
+          "text": "Enable autosave. Don’t lose spaces between words.\nOne\nTwo\nThree\nFirst item\nSecond item\nTerm\nDefinition\nBefore\nAfter\nSave now."
+        },
+        {
+          "type": "text",
+          "text": "Heading.",
+          "pauseAfterMs": 350
+        },
+        {
+          "type": "text",
+          "text": "print(\"Hello\")\nprint(\"Hello\")"
+        },
+        {
+          "type": "text",
+          "text": "print(\"Hello\")\nprint(\"Hello\")"
+        }
+      ]
+    }
+  ]
+}
