@@ -17,6 +17,30 @@ images are uploaded separately, never as part of the extension package.
 It does not install or validate the minified release in Chrome. Reloading that
 development extension is not a release smoke test.
 
+## Check the listing before every submission
+
+1. Recheck the [program policies](https://developer.chrome.com/docs/webstore/program-policies/policies)
+   and [common rejection reasons](https://developer.chrome.com/docs/webstore/troubleshooting).
+   For a resubmission, check every field and locale for the underlying issue in the email.
+2. Use the [store description](../assets/chrome-web-store/description.txt) and run
+   `npm run test:tooling`. Google's [spam FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq#keyword-spam)
+   limits the whole description to five supported sites or brands. Link to the
+   full list in the tagged README. The test counts known integration names and
+   checks the link version. Manually check aliases, other brands, unnatural
+   repetition and unrelated keywords. Open the link signed out.
+3. Compare the manifest, [listing](https://developer.chrome.com/docs/webstore/program-policies/listing-requirements),
+   [images](https://developer.chrome.com/docs/webstore/images) and reviewer steps
+   with the actual ZIP. Verify one clear purpose, accurate controls, setup size,
+   offline behavior, limitations and support details. Avoid implying affiliation.
+4. Match the [privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy)
+   and public policy to observed data use, consent, storage and network traffic.
+   Justify each permission and host. Check the bundle and the network for
+   [remote executable code](https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code),
+   including library fallbacks during model setup.
+5. Save and reopen the dashboard draft. Compare the saved text to the tested
+   file and verify the item ID, package version, artwork, distribution and
+   publication settings before submitting.
+
 ## What the ZIP contains
 
 Only the manifest, four icon sizes, five extension HTML pages, three stylesheets,

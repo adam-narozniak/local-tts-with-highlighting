@@ -5,6 +5,10 @@ extension controls. For live playback checks, follow the
 [release checklist](../../docs/extension-release.md). The build scripts do
 not upload artwork.
 
+Use [description.txt](description.txt) for the detailed listing. Follow the
+[submission checks](../../docs/extension-release.md#check-the-listing-before-every-submission)
+before saving changes in the dashboard.
+
 ## Upload images
 
 | File in `images/` | Role |

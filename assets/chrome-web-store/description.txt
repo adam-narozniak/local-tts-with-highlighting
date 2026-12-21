@@ -1,0 +1,30 @@
+Listen to an article and follow each word as it’s spoken. Click a word to jump ahead or hear a passage again. Pick from 28 US and UK English voices, adjust the speed and highlight colors, and let the page scroll as you listen.
+
+Speech runs on your device. The extension is free and open source, with no account or subscription required.
+
+Getting started
+
+Open the extension and choose Download model. The one-time download is about 354 MB. After setup you can generate speech offline.
+
+Ways to listen
+
+• To hear an article from the beginning, right-click a blank area with nothing selected and choose Read this page.
+• For a shorter passage, select it, right-click and choose Read selection. Playback stops at the end of the selection.
+• Press Play beside a supported chat reply, discussion, post, email or comment.
+• Open Paste Reader to paste your own text or import a text or Markdown file. Choose Export audio to save a WAV file.
+
+The two right-click commands work on HTML pages where your browser allows extension access. They can’t read PDF viewers or text in images.
+
+Site access and privacy
+
+On supported sites, the extension uses the current address and visible content to add Play buttons. In AI chats and GitHub discussions, it can prepare opening sentences locally before you press Play. You can turn off Pre-generate speech or control where buttons appear in settings.
+
+On other websites, access is temporary and starts when you use a right-click command. The reader uses the selected passage or examines the page structure and text to find the main article.
+
+The extension doesn’t upload your reading material or audio. Clicks and shortcuts are processed locally. Your browser can sync preferences such as voice and speed. Site lists stay in this profile. During setup, Hugging Face and its download hosts receive connection details such as your IP address.
+
+Supported sites and source code
+https://github.com/adam-narozniak/local-tts-with-highlighting/tree/v0.1.0#supported-sites
+
+Support
+support-local-tts@usefulfirst.com
