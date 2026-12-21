@@ -20,7 +20,7 @@
     wordHighlightTextColor: "#ffffff",
     includeUser: true,
     includeAssistant: true,
-    codeBehavior: "stop",
+    codeBehavior: "skip",
     ...TABLE_READING_DEFAULTS,
     autoFollow: true,
     currentWordFrame: false,

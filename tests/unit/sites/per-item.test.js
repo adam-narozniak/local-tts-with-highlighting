@@ -151,7 +151,9 @@ test("AI Studio excludes expanded thoughts and drafts while preserving code boun
     </ms-chat-turn>`);
   const found = discover(plugin, document);
   assert.equal(found.length, 1);
-  assert.deepEqual(plugin.extractSegments(found[0].element).map(s => s.text || s.type), ["Example.", "code-stop", "Done."]);
+  const answer = found[0].element;
+  assert.deepEqual(plugin.extractSegments(answer).map(s => s.text || s.type), ["Example.", "Done."]);
+  assert.deepEqual(plugin.extractSegments(answer, { codeBehavior: "stop" }).map(s => s.text || s.type), ["Example.", "code-stop", "Done."]);
 });
 
 test("NotebookLM ignores notes and suggestions outside the live chat text", t => {

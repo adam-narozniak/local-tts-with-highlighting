@@ -25,7 +25,8 @@ async function setupOptions(t, { storedOptions = {}, voiceState = { phase: "read
     set(next) {
       const value = String(next ?? "");
       for (const option of this.querySelectorAll("option")) {
-        option.selected = option.value === value;
+        // LinkeDOM's selected setter also clears siblings when assigned false.
+        option.toggleAttribute("selected", option.value === value);
       }
     }
   });
@@ -150,6 +151,18 @@ test("table row numbers default to off and sync independently of existing table 
 
   await ctx.emitExternalOptions({ announceTableRowNumbers: false });
   assert.equal(checkbox.checked, false);
+});
+
+test("code blocks default to skip and the other reading choices persist", async t => {
+  const ctx = await setupOptions(t);
+  const select = ctx.document.querySelector("#codeBehavior");
+  assert.equal(select.value, "skip");
+  select.value = "stop";
+  ctx.dispatch("#codeBehavior", "change");
+  await ctx.settle();
+  assert.equal(ctx.getSavedOptions().codeBehavior, "stop");
+  await ctx.emitExternalOptions({ codeBehavior: "include" });
+  assert.equal(select.value, "include");
 });
 
 test("GPU acceleration starts enabled and an explicit CPU choice survives other settings changes", async t => {

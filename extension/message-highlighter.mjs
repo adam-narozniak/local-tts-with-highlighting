@@ -438,7 +438,7 @@ export default class MessageHighlighter {
     return { source: "extraction-spans", targetWordCount: sourceWords.length, wrappedTargetWordCount: sourceWords.length, missingTargetWordCount: 0, textNodeCount: byNode.size };
   }
 
-  wrapMessageWords(message, targetText, codeBehavior = "stop") {
+  wrapMessageWords(message, targetText, codeBehavior) {
     const plugin = this.pluginForMessage(message);
     const hooks = plugin.hooks || SitePlugins.unsupportedPlugin.hooks;
     message.wordSpans = [];

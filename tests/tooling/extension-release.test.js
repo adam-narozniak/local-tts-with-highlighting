@@ -215,6 +215,7 @@ test('release ZIP contains only runtime files and bundled background still serve
   const options = await request({ type: 'getOptions' });
   assert.equal(options.ok, true);
   assert.equal(options.options.developerMode, false);
+  assert.equal(options.options.codeBehavior, 'skip');
   assert.equal('serverUrl' in options.options, false);
   assert.equal(options.options.voiceId, 'af_heart');
   assert.equal(options.options.speed, 1.25);

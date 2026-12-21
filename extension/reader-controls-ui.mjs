@@ -125,7 +125,7 @@ export default class ReaderControlsUI {
 
   renderIncludeCodeControl() {
     if (this.state.ui.codeSelect) {
-      this.state.ui.codeSelect.value = this.state.options.codeBehavior || "stop";
+      this.state.ui.codeSelect.value = this.state.options.codeBehavior || DEFAULT_OPTIONS.codeBehavior;
     }
   }
 

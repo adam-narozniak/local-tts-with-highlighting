@@ -528,7 +528,7 @@ import { watchAutomaticPlay } from "./site-rules.mjs";
 
   function buildQueue(messages) {
     return PlaybackQueue.fromMessages(messages, {
-      codeBehavior: state.options.codeBehavior || "stop",
+      codeBehavior: state.options.codeBehavior || DEFAULT_OPTIONS.codeBehavior,
       locale: state.options.language || "en-US",
       // Bound the wait for long, unpunctuated passages without splitting words.
       maxChunkChars: messages[0]?.pageRegion ? 360 : undefined,

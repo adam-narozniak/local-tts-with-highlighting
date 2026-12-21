@@ -45,10 +45,10 @@ Use the player to pause, change speed or toggle **Follow**. Settings let you
 preview highlight colors and configure shortcuts. **Table Reading** can
 announce table size, row numbers and column names.
 
-For messages and **Read this page**, the default **Stop before code** pauses
-and highlights each code block. Choose **Continue reading** to skip the block
-and hear the text after it. **Skip code** does this automatically, and
-**Include code text** reads the block aloud. Inline code stays in the sentence.
+For messages and **Read this page**, **Skip code** is the default. The reader
+skips code blocks and continues with the next text. Inline code stays in the
+sentence. Choose **Stop before code** to pause at each block until you press
+**Continue reading**, or **Include code text** to hear the code aloud.
 
 The two right-click commands work on HTML pages where Chrome allows access.
 On a feed or a page with several articles, use **Read selection** to pick the

@@ -38,7 +38,7 @@
   }
 
   function collectTextSegments(root, includeNode, context, hooks) {
-    const codeBehavior = context.codeBehavior || "stop";
+    const { codeBehavior } = context;
     const options = context.options || {};
     const segments = [];
     const textParts = [];

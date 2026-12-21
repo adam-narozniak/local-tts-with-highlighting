@@ -16,7 +16,7 @@ export default class PlaybackQueue {
       throw new Error("Playback queue planning requires an extractSegments(message, codeBehavior) function.");
     }
 
-    const codeBehavior = context.codeBehavior || "stop";
+    const { codeBehavior } = context;
     const locale = context.locale || context.language || DEFAULT_LOCALE;
     const items = [];
 

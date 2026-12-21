@@ -100,7 +100,8 @@ test("documentation follows code and table settings without mapping generated la
   const document = fixture(t, "docs");
   const before = ["Check the sensor.", "Try the diagnostic tool before replacing the battery.", "Connect the cable.", "Run this command."];
   const after = ["Expected result.", "Columns: Sensor, Status.", "Wind.", "Ready.", "Disconnect the cable."];
-  const stopped = read(document);
+  assert.deepEqual(read(document).speech, [...before, ...after]);
+  const stopped = read(document, { codeBehavior: "stop" });
   assert.deepEqual(stopped.speech, [...before, "code-stop", ...after]);
   assert.equal(stopped.items[4].element, document.querySelector("pre"));
   assert.equal(stopped.items[4].sourceText, "sensor check");
@@ -210,7 +211,7 @@ test("many examples generate ordered stops in a single prose walk", t => {
     if (root === region.root) walks++;
     return original(root, ...args);
   };
-  const segments = extractPageSegments(region, {});
+  const segments = extractPageSegments(region, { codeBehavior: "stop" });
   assert.equal(walks, 1);
   assert.equal(segments.length, 201);
   assert.equal(segments.at(-2).type, "code-stop");
@@ -274,8 +275,9 @@ test("a code table maps every separate line and excludes the line number gutter"
   const { words } = read(document, { codeBehavior: "include" });
   assert.deepEqual(words.slice(-5).map(spans => spans[0].text), ["tool", "start", "tool", "stop", "Finished"]);
   assert.equal(words.at(-2)[0].node, document.querySelector(".comment").firstChild);
-  assert.equal(read(document).items.find(item => item.type === "code-stop").sourceText, "tool start\ntool stop");
-  assert.deepEqual(read(document, { codeBehavior: "skip" }).speech, ["Console.", "Enter these commands.", "Finished."]);
+  const stopped = read(document, { codeBehavior: "stop" });
+  assert.equal(stopped.items.find(item => item.type === "code-stop").sourceText, "tool start\ntool stop");
+  assert.deepEqual(read(document).speech, ["Console.", "Enter these commands.", "Finished."]);
 });
 
 test("an essay laid out in a table keeps each section in order", t => {
