@@ -53,6 +53,12 @@ test('release audit rejects extra files and symbolic links', async () => {
 
 test('release ZIP contains only runtime files and bundled background still serves messages', async t => {
   const result = await releaseExtension();
+  const dist = path.resolve(__dirname, '../../dist');
+  const { name } = require('../../package.json');
+  const { version } = require('../../extension/manifest.json');
+  assert.equal(result.dir, path.join(dist, 'release', name));
+  assert.equal(result.zipPath, path.join(dist, `${name}-${version}.zip`));
+  assert.equal(result.reportPath, path.join(dist, `${name}-${version}.audit.json`));
   const entries = execFileSync('unzip', ['-Z1', result.zipPath], { encoding: 'utf8' }).trim().split('\n');
   assert.deepEqual(entries, result.inventory.map(f => f.file));
   assert.ok(entries.includes('manifest.json'));
@@ -66,7 +72,7 @@ test('release ZIP contains only runtime files and bundled background still serve
   assert.deepEqual(execFileSync('unzip', ['-p', result.zipPath, 'COPYRIGHT.txt']),
     await fs.readFile(path.join(__dirname, '../../COPYRIGHT.txt')));
   const legalPage = await fs.readFile(path.join(result.dir, 'license.html'), 'utf8');
-  const development = path.join(__dirname, '../../dist/local-tts-chatgpt-reader');
+  const development = path.join(dist, name);
   assert.equal(legalPage, await fs.readFile(path.join(development, 'license.html'), 'utf8'));
   assert.ok(legalPage.includes('Adam Narożniak'));
   assert.ok(legalPage.includes('GPL-3.0-or-later'));

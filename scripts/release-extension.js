@@ -8,8 +8,7 @@ const esbuild = require('esbuild');
 const { buildExtension } = require('./build-extension');
 const { extensionLegalFiles } = require('./extension-licenses');
 const ROOT = path.resolve(__dirname, '..');
-const DEV = path.join(ROOT, 'dist/local-tts-chatgpt-reader');
-const RELEASE = path.join(ROOT, 'dist/release/local-tts-web-reader');
+const { developmentDir: DEV, releaseDir: RELEASE, releaseZipPath } = require('./extension-paths');
 const OPTIONS = { platform: 'browser', target: 'chrome116', minify: true, sourcemap: false, legalComments: 'inline' };
 
 // Values are never printed: an audit failure identifies only a file and a rule.
@@ -79,7 +78,7 @@ async function auditPackage(dir, allowed) {
 
 async function releaseExtension() {
   const manifest = JSON.parse(await fs.readFile(path.join(ROOT, 'extension/manifest.json'), 'utf8'));
-  const zipPath = path.join(ROOT, `dist/local-tts-web-reader-${manifest.version}.zip`);
+  const zipPath = releaseZipPath(manifest.version);
   const reportPath = zipPath.replace(/\.zip$/, '.audit.json');
   await fs.rm(zipPath, { force: true });
   await fs.rm(reportPath, { force: true });

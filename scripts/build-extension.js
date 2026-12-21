@@ -6,7 +6,7 @@ const { extensionLegalFiles } = require("./extension-licenses");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const SOURCE_DIR = path.join(ROOT_DIR, "extension");
-const DIST_DIR = path.join(ROOT_DIR, "dist", "local-tts-chatgpt-reader");
+const { developmentDir: DIST_DIR } = require("./extension-paths");
 
 const KOKORO_WORKER_BUNDLE = path.join(DIST_DIR, "kokoro-worker.bundle.mjs");
 

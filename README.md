@@ -20,7 +20,7 @@ npm run build:extension
 ```
 
 1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-2. Click **Load unpacked** and select `dist/local-tts-chatgpt-reader/`.
+2. Click **Load unpacked** and select `dist/local-tts-with-highlighting/`.
 3. Open **Local TTS with Highlighting** from Chrome’s Extensions menu.
    Choose **Download model**. If you skip this step, the reader offers setup
    the first time you press Play.

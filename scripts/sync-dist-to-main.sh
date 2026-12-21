@@ -17,7 +17,7 @@ if [[ "$(basename "$common_dir")" != ".git" ]]; then
   exit 1
 fi
 primary_root="$(dirname "$common_dir")"
-extension_path="dist/local-tts-chatgpt-reader"
+extension_path="$(node "$script_dir/extension-paths.js")"
 source_dist="$repo_root/$extension_path"
 target_dist="$primary_root/$extension_path"
 

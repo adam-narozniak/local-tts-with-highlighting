@@ -5,8 +5,8 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 
-const script = path.resolve(__dirname, "../../scripts/sync-dist-to-main.sh");
-const extensionPath = "dist/local-tts-chatgpt-reader";
+const repo = path.resolve(__dirname, "../..");
+const extensionPath = path.join("dist", require("../../package.json").name);
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "tts sync "));
@@ -14,7 +14,9 @@ function fixture(t) {
   const primary = path.join(root, "primary checkout");
   const linked = path.join(root, "linked checkout");
   fs.mkdirSync(path.join(primary, "scripts"), { recursive: true });
-  fs.copyFileSync(script, path.join(primary, "scripts/sync-dist-to-main.sh"));
+  for (const file of ["package.json", "scripts/extension-paths.js", "scripts/sync-dist-to-main.sh"]) {
+    fs.copyFileSync(path.join(repo, file), path.join(primary, file));
+  }
   fs.writeFileSync(path.join(primary, "source.txt"), "primary source");
   const git = (...args) => execFileSync("git", ["-C", primary, ...args], { stdio: "pipe" });
   git("init", "-b", "main");

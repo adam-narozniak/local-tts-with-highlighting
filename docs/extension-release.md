@@ -7,8 +7,8 @@ development tooling separately.
 Increase `extension/manifest.json`'s version before a later store update.
 
 The command rebuilds the development extension, creates a separate minified
-runtime in `dist/release/local-tts-web-reader/`, audits it, checks ZIP integrity,
-and produces `dist/local-tts-web-reader-<manifest-version>.zip`. Upload that ZIP
+runtime in `dist/release/local-tts-with-highlighting/`, audits it, checks ZIP integrity,
+and produces `dist/local-tts-with-highlighting-<manifest-version>.zip`. Upload that ZIP
 only. The neighboring `.audit.json` contains file hashes and check results for
 local review; it is not included in the ZIP. Store screenshots and promotional
 images are uploaded separately, never as part of the extension package.

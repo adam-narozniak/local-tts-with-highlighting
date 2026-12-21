@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import { setTimeout as wait } from "node:timers/promises";
 import { chromium } from "playwright-core";
 import { spawnSync } from "node:child_process";
+import extensionPaths from "./extension-paths.js";
 import { installOpeningFrameProbe } from "./highlight-opening.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -65,7 +66,7 @@ const base = path.join(root, "output/playwright/highlights");
 const output = path.resolve(values.output || path.join(base, new Date().toISOString().replaceAll(":", "-")));
 await fs.mkdir(path.dirname(output), { recursive: true });
 await fs.mkdir(output); // Each run owns its artifacts, including any audio.
-const ext = path.resolve(values.extension || path.join(root, "dist/local-tts-chatgpt-reader"));
+const ext = path.resolve(values.extension || extensionPaths.developmentDir);
 const browser = await chromium.launchPersistentContext(values.profile, {
   executablePath: values.chrome || process.env.CHROME_BIN || chromium.executablePath(),
   headless: true,
