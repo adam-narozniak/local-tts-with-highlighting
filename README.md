@@ -3,7 +3,12 @@
 Read web pages, selected passages and chat replies aloud in Chrome. Follow
 each word as it’s highlighted, or click a word to start listening from there.
 
-**[Play the interactive demo](https://usefulfirst.com/products/local-tts#demo)** · [Install from source](#build-from-source) · [Supported sites](#supported-sites) · [Privacy](#privacy-and-storage) · [Support](#support)
+**Coming soon to the Chrome Web Store.** In the meantime,
+[try the interactive demo](https://usefulfirst.com/products/local-tts#demo).
+Switch between four voices, change the speed, or click a word to jump to it.
+The demo works without installing anything.
+
+[Features](#features) · [Supported sites](#supported-sites) · [Privacy](#privacy-and-storage) · [Support](#support) · [License](#license)
 
 ![The reader highlights the current sentence in yellow and the spoken word in orange above the playback controls.](assets/chrome-web-store/images/01-follow-every-word.jpg)
 
@@ -12,33 +17,21 @@ The extension is free and open source. Speech runs on your device with
 can listen offline with **28 US and UK English voices**. No account is
 required. The extension never uploads your reading text or audio.
 
-## Build from source
-
-Use desktop Chrome, npm and Node.js 22.12 or later (or Node.js 20.19+ on
-the 20.x line). [Download the v0.1.0 source ZIP](https://github.com/adam-narozniak/local-tts-with-highlighting/archive/refs/tags/v0.1.0.zip)
-and extract it, or clone this repository. Open a terminal in the folder
-containing `package.json` and run
-
-```sh
-npm ci
-npm run build:extension
-```
-
-1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-2. Click **Load unpacked** and select the **`dist/local-tts-with-highlighting/`**
-   folder the build just created. Keep this folder in place.
-3. Refresh any pages you already had open.
-
 ## First listen
 
-Open **Local TTS with Highlighting** from Chrome’s Extensions menu and choose
-**Download model**. When you see **Ready to read**, choose **Open Paste Reader**,
-paste a sentence and press **Play**. Click any word to hear it again.
+Once the extension is available, add **Local TTS with Highlighting** from
+the Chrome Web Store on desktop Chrome.
 
-Setup saves the model and all 55 Kokoro voice files. The voice picker shows
-the 28 English voices. **Try GPU acceleration** is on by default.
-If WebGPU is unavailable, the reader uses the CPU with the same downloaded files.
-Turn it off in **Settings → Performance** to always use the CPU.
+1. Open the extension and choose **Download model**. This saves the model
+   and voices on your device.
+2. When you see **Ready to read**, choose **Open Paste Reader**, paste a
+   sentence and press **Play**.
+3. Click any word to hear it again, or switch to an article and try the
+   right-click commands below.
+
+**Try GPU acceleration** is on by default. If WebGPU is unavailable, the
+reader uses the CPU with the same downloaded files. To always use the CPU,
+turn this option off in **Settings → Performance**.
 
 ## Features
 
@@ -122,35 +115,6 @@ with your Chrome version, operating system, CPU or GPU setting and steps to
 reproduce the issue. Use a short invented example in place of private text.
 Review screenshots and diagnostic exports before sharing them. A highlight
 timeline can include the words you read if you enable **Include words in timeline**.
-
-## Development
-
-Edit the files under `extension/`. Rebuild with `npm run build:extension`,
-reload the extension in Chrome and refresh the page you’re testing.
-
-| Command | What it checks |
-| --- | --- |
-| `npm test` | Reader, speech, playback and website behavior |
-| `npm run test:tooling` | Packaging, licensing, store listing and worktree sync |
-| `npm run test:eval` | JavaScript and Python evaluation tools |
-| `npm run test:all` | All three suites |
-
-The full suite also uses Git, Bash, `rsync`, `zip`, `unzip` and `python3`.
-The Python tests use the standard library. See [evaluations](evals/README.md)
-for optional browser benchmarks, speech comparisons and page classification.
-
-For linked Git worktrees, `npm run build:extension:sync` builds locally and
-copies only the unpacked extension into the primary checkout. Use this when
-Chrome already loads that directory. The last synced build wins.
-
-- [Reader architecture and fixtures](docs/reader-architecture.md) covers page
-  extraction, site plugins and how to add a sanitized test case.
-- [Browser speech engine](docs/browser-kokoro.md) covers model storage,
-  inference, playback and [word timing](docs/word-aligner.md).
-- [Release checklist](docs/extension-release.md) covers the minified package,
-  manual checks, [store artwork](assets/chrome-web-store/README.md) and
-  [privacy disclosures](docs/store-privacy.md). Run `npm run release:extension`
-  to create a local candidate. Packaging does not publish it.
 
 ## License
 

@@ -1,7 +1,7 @@
 # Chrome Web Store release
 
-Use the [Node.js and npm setup](../README.md#build-from-source) with `zip` and
-`unzip`. Run `npm ci`, then `npm run release:extension` from the repository root.
+Use a [supported Node.js version](../package.json), npm, `zip` and `unzip`.
+Run `npm ci`, then `npm run release:extension` from the repository root.
 The extension manifest sets the store version. The root package version tracks
 development tooling separately.
 Increase `extension/manifest.json`'s version before a later store update.

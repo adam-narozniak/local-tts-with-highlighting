@@ -87,7 +87,7 @@ under `licensing.engineSource`. Keep the inferred revision labelled in
 
 The [public repository](https://github.com/adam-narozniak/local-tts-with-highlighting)
 contains the extension source, build scripts, lockfiles and
-[build instructions](../README.md#build-from-source). For each published
+[release instructions](extension-release.md). For each published
 version, link the matching tag or commit in `SOURCE.txt` and provide any
 required dependency source and build materials. Preserve applicable copyright,
 license and modification notices.
