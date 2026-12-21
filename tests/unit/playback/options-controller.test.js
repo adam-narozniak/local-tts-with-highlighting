@@ -136,6 +136,15 @@ async function setupOptions(t, { storedOptions = {}, voiceState = { phase: "read
   };
 }
 
+test("Reading Choices groups code blocks and all table controls together", t => {
+  const { document } = withDom(t, OPTIONS_HTML);
+  const choices = document.querySelector("#codeBehavior").closest("section");
+  assert.equal(choices.querySelector("h2").textContent, "Reading Choices");
+  for (const field of globalThis.LocalTtsConfig.TABLE_READING_FIELDS) {
+    assert.ok(choices.querySelector(`#${field}`), `Missing ${field} in Reading Choices`);
+  }
+});
+
 test("table row numbers default to off and sync independently of existing table preferences", async t => {
   const ctx = await setupOptions(t, { storedOptions: { announceTableSize: true, repeatTableColumnNames: true } });
   const checkbox = ctx.document.querySelector("#announceTableRowNumbers");

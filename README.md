@@ -42,8 +42,9 @@ Turn it off in **Settings → Performance** to always use the CPU.
 | Your own text or Markdown | Open **Paste Reader**. Paste text, drop a file or click **Choose file**. **Export audio** saves `local-tts.wav`. |
 
 Use the player to pause, change speed or toggle **Follow**. Settings let you
-preview highlight colors and configure shortcuts. **Table Reading** can
-announce table size, row numbers and column names.
+preview highlight colors and configure shortcuts. **Reading Choices** controls
+how the reader handles code blocks and tables. For tables, you can have it
+announce the size, read row numbers or repeat column names for each row.
 
 For messages and **Read this page**, **Skip code** is the default. The reader
 skips code blocks and continues with the next text. Inline code stays in the

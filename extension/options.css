@@ -68,11 +68,24 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.reading-choices {
+  align-items: start;
+}
+
 label {
   display: grid;
   gap: 6px;
+}
+
+label,
+legend {
   color: #4b5563;
   font-size: 0.92rem;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 8px;
 }
 
 input,
@@ -150,7 +163,7 @@ button.primary:disabled {
 }
 
 .site-card,
-#siteRules {
+fieldset {
   gap: 10px;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -163,7 +176,7 @@ button.primary:disabled {
   line-height: 1.45;
 }
 
-#siteRules,
+fieldset,
 #siteList {
   display: grid;
   min-width: 0;

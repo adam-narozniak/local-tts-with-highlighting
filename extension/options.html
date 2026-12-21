@@ -125,8 +125,8 @@
         <p id="wordHighlightLagHint" class="hint">Negative values highlight words earlier; positive values delay them. Clicking a word still starts at the word itself.</p>
       </section>
 
-      <section class="card grid">
-        <h2 class="section-title">Reading Choices</h2>
+      <section class="card grid reading-choices" aria-labelledby="readingChoicesTitle">
+        <h2 class="section-title" id="readingChoicesTitle">Reading Choices</h2>
         <label>
           <span>Code blocks</span>
           <select id="codeBehavior">
@@ -135,6 +135,22 @@
             <option value="include">Include code text</option>
           </select>
         </label>
+        <fieldset>
+          <legend>Tables</legend>
+          <label class="check-row">
+            <input id="repeatTableColumnNames" type="checkbox" aria-labelledby="repeatTableColumnNamesLabel" aria-describedby="repeatTableColumnNamesHint">
+            <span id="repeatTableColumnNamesLabel">Repeat column names per row</span>
+            <small id="repeatTableColumnNamesHint">They’re always read at the start.</small>
+          </label>
+          <label class="check-row">
+            <input id="announceTableRowNumbers" type="checkbox">
+            <span>Announce row numbers</span>
+          </label>
+          <label class="check-row">
+            <input id="announceTableSize" type="checkbox">
+            <span>Announce table size</span>
+          </label>
+        </fieldset>
       </section>
 
       <section class="card grid">
@@ -179,23 +195,6 @@
           <span>Show frame around current word</span>
         </label>
         <button id="highlightReset" type="button">Reset highlight defaults</button>
-      </section>
-
-      <section class="card">
-        <h2>Table Reading</h2>
-        <label class="check-row">
-          <input id="repeatTableColumnNames" type="checkbox" aria-labelledby="repeatTableColumnNamesLabel" aria-describedby="repeatTableColumnNamesHint">
-          <span id="repeatTableColumnNamesLabel">Repeat column names per row</span>
-          <small id="repeatTableColumnNamesHint">They’re always read at the start.</small>
-        </label>
-        <label class="check-row">
-          <input id="announceTableRowNumbers" type="checkbox">
-          <span>Announce row numbers</span>
-        </label>
-        <label class="check-row">
-          <input id="announceTableSize" type="checkbox">
-          <span>Announce table size</span>
-        </label>
       </section>
 
       <section class="card">
