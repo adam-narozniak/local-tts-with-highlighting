@@ -1,6 +1,6 @@
 # Repository Operating Notes
 
-- The public README and Useful First product page direct users to the Chrome Web Store. Show coming soon until the listing is public. Keep terminal commands and unpacked installation instructions out of both surfaces.
+- The public README and Useful First product page link directly to the live Chrome Web Store listing. Keep terminal commands and unpacked installation instructions out of both surfaces.
 - Pure reading and speech-preparation code lives in `extension/core/`; `extension/config.js` owns option defaults. Keep selected store exports and editable sources in `assets/chrome-web-store/`. Treat `output/` as ignored scratch space; preserve `output/playwright/highlights/profile/` when cleaning completed runs.
 - Keep tests organized by module/capability, not by PR/bugfix name. Fast unit tests live under `tests/unit/` (`npm test`), packaging/licensing/sync tests under `tests/tooling/` (`npm run test:tooling`), and eval harness self-tests under `tests/eval/` (`npm run test:eval`). Use `npm run test:all` to run everything.
 - Keep this file updated when extension setup, model storage, build/release commands or evaluation procedures change.

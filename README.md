@@ -3,8 +3,10 @@
 Read web pages, selected passages and chat replies aloud in Chrome. Follow
 each word as it’s highlighted, or click a word to start listening from there.
 
-**Coming soon to the Chrome Web Store.** In the meantime,
-[try the interactive demo](https://usefulfirst.com/products/local-tts#demo).
+**[Add to Chrome][store]** · [Try the interactive demo](https://usefulfirst.com/products/local-tts#demo)
+
+[store]: https://chromewebstore.google.com/detail/local-tts-with-highlighti/cfiacpnhmaojcemhfelcialggkacmgno
+
 Switch between four voices, change the speed, or click a word to jump to it.
 The demo works without installing anything.
 
@@ -19,8 +21,8 @@ required. The extension never uploads your reading text or audio.
 
 ## First listen
 
-Once the extension is available, add **Local TTS with Highlighting** from
-the Chrome Web Store on desktop Chrome.
+In desktop Chrome, open the [Chrome Web Store listing][store] and choose
+**Add to Chrome**.
 
 1. Open the extension and choose **Download model**. This saves the model
    and voices on your device.
