@@ -37,7 +37,7 @@ Current bundled package declarations:
 | Components | Declared terms |
 | --- | --- |
 | [`@mozilla/readability` 0.6.0](https://github.com/mozilla/readability/tree/4d5dd0bbe0bfbc44e219dc86865131e79639e30b) | Apache-2.0 with the original Arc90 Inc notice |
-| `kokoro-js` 1.2.1, `@huggingface/transformers` 4.3.1, `long` 5.3.2 | Apache-2.0 |
+| `kokoro-js` 1.2.1, `@huggingface/transformers` 4.3.2, `long` 5.3.2 | Apache-2.0 |
 | `phonemizer` 1.2.1 wrapper | Apache-2.0; does not replace embedded eSpeak terms |
 | eSpeak NG engine/data embedded in `phonemizer` | GPL-3.0-or-later, [native revision inferred](espeak-provenance.md) |
 | `onnxruntime-web` 1.31.0-dev.20260914-8d85527a0 and `onnxruntime-common` 1.30.0 | MIT; upstream third-party notices and supporting runtime license texts are also included |

@@ -33,6 +33,12 @@ updates:
       day: monday
     labels:
       - dependencies
+    ignore:
+      # Respect pyproject.toml upper bounds (numpy<2 for macOS x86_64 torch, transformers<5 for eval scripts).
+      - dependency-name: numpy
+        update-types: ["version-update:semver-major"]
+      - dependency-name: transformers
+        update-types: ["version-update:semver-major"]
     groups:
       python-eval:
         patterns:
