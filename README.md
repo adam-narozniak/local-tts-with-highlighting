@@ -1,5 +1,9 @@
 # Local TTS with Highlighting
 
+[![CI](https://github.com/adam-narozniak/local-tts-with-highlighting/actions/workflows/ci.yml/badge.svg)](https://github.com/adam-narozniak/local-tts-with-highlighting/actions/workflows/ci.yml)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/cfiacpnhmaojcemhfelcialggkacmgno?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)][store]
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+
 Read web pages, selected passages and chat replies aloud in Chrome. Follow
 each word as it’s highlighted, or click a word to start listening from there.
 
@@ -10,7 +14,7 @@ each word as it’s highlighted, or click a word to start listening from there.
 Switch between four voices, change the speed, or click a word to jump to it.
 The demo works without installing anything.
 
-[Features](#features) · [Supported sites](#supported-sites) · [Privacy](#privacy-and-storage) · [Support](#support) · [License](#license)
+[Features](#features) · [Supported sites](#supported-sites) · [Privacy](#privacy-and-storage) · [Support](#support) · [Contributing](#contributing) · [License](#license)
 
 ![The reader highlights the current sentence in yellow and the spoken word in orange above the playback controls.](assets/chrome-web-store/images/01-follow-every-word.jpg)
 
@@ -112,11 +116,23 @@ or read the [copy in this repository](PRIVACY.md).
 
 ## Support
 
-Email [support-local-tts@usefulfirst.com](mailto:support-local-tts@usefulfirst.com)
+Open a [GitHub issue](https://github.com/adam-narozniak/local-tts-with-highlighting/issues/new/choose)
 with your Chrome version, operating system, CPU or GPU setting and steps to
-reproduce the issue. Use a short invented example in place of private text.
-Review screenshots and diagnostic exports before sharing them. A highlight
-timeline can include the words you read if you enable **Include words in timeline**.
+reproduce the problem. Use a short invented example in place of private text,
+and review screenshots and diagnostic exports before posting them publicly. A
+highlight timeline can include the words you read if you enable **Include
+words in timeline**.
+
+For security vulnerabilities, report privately using the
+[security policy](SECURITY.md).
+
+## Contributing
+
+Bug reports, site-integration fixes and pull requests are welcome. See the
+[contributing guide](CONTRIBUTING.md) for local development setup, testing
+and pull request guidelines, [reader architecture](docs/reader-architecture.md)
+for how the extension is structured, and the [changelog](CHANGELOG.md) for
+release history.
 
 ## License
 

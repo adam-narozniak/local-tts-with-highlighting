@@ -1,0 +1,65 @@
+name: Release Verification
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    name: Verify release package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches extension manifest version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          MANIFEST_VERSION="$(node -p "require('./extension/manifest.json').version")"
+          if [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "Tag v${TAG_VERSION} does not match extension/manifest.json version ${MANIFEST_VERSION}" >&2
+            exit 1
+          fi
+
+      - name: Run full test suite
+        run: npm run test:all
+
+      - name: Build and audit release package
+        run: npm run release:extension
+
+      - name: Write release summary
+        run: |
+          VERSION="$(node -p "require('./extension/manifest.json').version")"
+          NAME="$(node -p "require('./package.json').name")"
+          ZIP="dist/${NAME}-${VERSION}.zip"
+          SHA="$(sha256sum "$ZIP" | awk '{print $1}')"
+          SIZE="$(du -h "$ZIP" | awk '{print $1}')"
+          {
+            echo "### Release verification (${VERSION})"
+            echo ""
+            echo "- **Archive:** \`${ZIP}\` (${SIZE})"
+            echo "- **SHA-256:** \`${SHA}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload release audit report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-audit-report
+          path: dist/*.audit.json
+          if-no-files-found: error
+          retention-days: 30
