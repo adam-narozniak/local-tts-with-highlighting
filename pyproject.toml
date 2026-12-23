@@ -10,7 +10,7 @@ eval = [
   "faster-whisper",
   "numpy<2",
   "torch",
-  "transformers<5",
+  "transformers<6",
 ]
 
 [tool.uv]
