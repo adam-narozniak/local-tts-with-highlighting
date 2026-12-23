@@ -2,9 +2,9 @@
 
 Use a [supported Node.js version](../package.json), npm, `zip` and `unzip`.
 Run `npm ci`, then `npm run release:extension` from the repository root.
-The extension manifest sets the store version. The root package version tracks
-development tooling separately.
-Increase `extension/manifest.json`'s version before a later store update.
+The extension manifest sets the store version. Keep `extension/manifest.json`,
+`package.json`, `package-lock.json`, `pyproject.toml` and `uv.lock` aligned on
+the same version before a store update.
 
 The command rebuilds the development extension, creates a separate minified
 runtime in `dist/release/local-tts-with-highlighting/`, audits it, checks ZIP integrity,

@@ -284,3 +284,17 @@ test('release ZIP contains only runtime files and bundled background still serve
   assert.equal(typeof sandbox.LocalTtsReadRequest, 'function');
   assert.deepEqual(errors, []);
 });
+
+test('extension manifest, package metadata and pyproject versions stay aligned', async () => {
+  const root = path.resolve(__dirname, '../..');
+  const manifest = JSON.parse(await fs.readFile(path.join(root, 'extension/manifest.json'), 'utf8'));
+  const pkg = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
+  const lock = JSON.parse(await fs.readFile(path.join(root, 'package-lock.json'), 'utf8'));
+  const pyproject = await fs.readFile(path.join(root, 'pyproject.toml'), 'utf8');
+  const pyMatch = pyproject.match(/^version\s*=\s*"([^"]+)"/m);
+  assert.ok(pyMatch, 'pyproject.toml must declare a project version');
+  assert.equal(pkg.version, manifest.version);
+  assert.equal(lock.version, manifest.version);
+  assert.equal(lock.packages[''].version, manifest.version);
+  assert.equal(pyMatch[1], manifest.version);
+});

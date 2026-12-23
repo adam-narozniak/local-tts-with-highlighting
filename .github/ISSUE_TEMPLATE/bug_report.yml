@@ -1,0 +1,112 @@
+name: Bug report
+description: Report a playback, highlighting, UI, or setup bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** GitHub issues are public. Use a short invented example
+        instead of private text, and review screenshots or highlight timeline exports
+        before attaching them (timelines include displayed words when **Include words
+        in timeline** is enabled).
+
+        To report a security vulnerability privately, please use
+        [Private Vulnerability Reporting](https://github.com/adam-narozniak/local-tts-with-highlighting/security/advisories/new)
+        instead of opening a public issue.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior clearly and concisely.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest synthetic text or page action that triggers the bug.
+      placeholder: |
+        1. Open ...
+        2. Click / right-click ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Feature or reading mode
+      options:
+        - Read this page
+        - Read selection
+        - Automatic Play button on a supported site
+        - Paste Reader / WAV export
+        - Model setup / download
+        - Settings / shortcuts
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: site
+    attributes:
+      label: Website or domain (if applicable)
+      placeholder: e.g. github.com, chatgpt.com, or a public article URL
+
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version
+      description: Check chrome://extensions
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: chrome-version
+    attributes:
+      label: Chrome version
+      description: Check chrome://version
+      placeholder: e.g. 131.0.6778.140
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - ChromeOS
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Performance setting (Settings → Performance)
+      options:
+        - GPU acceleration enabled (WebGPU - default)
+        - CPU only (WASM)
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Screenshots, console output, or highlight timeline (optional)
+      description: Confirm no private reading text is included before posting.

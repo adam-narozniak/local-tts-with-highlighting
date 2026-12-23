@@ -1,0 +1,49 @@
+name: Site integration request or fix
+description: Report a broken Play button on a supported site or request a new site
+title: "[Site]: "
+labels: ["site-integration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for automatic Play buttons on specific websites. Note that
+        **Read this page** and **Read selection** already work on most HTML pages
+        via Chrome's right-click menu without needing a dedicated integration.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - Broken integration on a supported site
+        - Request automatic Play buttons on a new site
+    validations:
+      required: true
+
+  - type: input
+    id: site
+    attributes:
+      label: Website / URL pattern
+      placeholder: e.g. https://claude.ai/chat/... or https://example.com/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: items
+    attributes:
+      label: What content should be read?
+      description: Describe the items (chat replies, comments, posts, emails, etc.) and where Play buttons should appear or what is currently broken.
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Does Read this page or Read selection work there today?
+      placeholder: Let us know if the right-click commands work or fail on this page.
+
+  - type: input
+    id: environment
+    attributes:
+      label: Extension and Chrome version (optional)
+      placeholder: e.g. Extension 0.1.0, Chrome 131 on macOS

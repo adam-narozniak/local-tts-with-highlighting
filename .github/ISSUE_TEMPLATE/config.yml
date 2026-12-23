@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive Demo
+    url: https://usefulfirst.com/products/local-tts#demo
+    about: Try Local TTS with Highlighting in your browser without installing anything.
+  - name: Chrome Web Store Listing
+    url: https://chromewebstore.google.com/detail/local-tts-with-highlighti/cfiacpnhmaojcemhfelcialggkacmgno
+    about: Install or update the extension in desktop Chrome.
+  - name: Privacy Policy
+    url: https://usefulfirst.com/products/local-tts/privacy
+    about: Details on local processing, downloads, storage and permissions.
