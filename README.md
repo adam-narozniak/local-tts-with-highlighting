@@ -23,6 +23,10 @@ The extension is free and open source. Speech runs on your device with
 can listen offline with **28 US and UK English voices**. No account is
 required. The extension never uploads your reading text or audio.
 
+Looking for desktop AI agent apps? See the companion
+[Local TTS with Highlighting for AI Agents](https://github.com/adam-narozniak/local-tts-with-highlighting-for-ai-agents)
+repository (currently ChatGPT/Codex and Antigravity on macOS).
+
 ## First listen
 
 In desktop Chrome, open the [Chrome Web Store listing][store] and choose
